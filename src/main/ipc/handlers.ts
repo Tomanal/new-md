@@ -1,0 +1,31 @@
+import { ipcMain, BrowserWindow } from 'electron'
+
+export function registerIpcHandlers() {
+  // 测试通信
+  ipcMain.handle('ping', async () => {
+    console.log('Received ping from renderer')
+    return 'pong'
+  })
+
+  // 窗口控制
+  ipcMain.on('window:minimize', (event) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+    window?.minimize()
+  })
+
+  ipcMain.on('window:maximize', (event) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+    if (window?.isMaximized()) {
+      window.unmaximize()
+    } else {
+      window?.maximize()
+    }
+  })
+
+  ipcMain.on('window:close', (event) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+    window?.close()
+  })
+
+  console.log('IPC handlers registered')
+}
