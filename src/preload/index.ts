@@ -12,7 +12,12 @@ const electronAPI = {
 
   // 主题相关
   onThemeChanged: (callback: (isDark: boolean) => void) => {
-    ipcRenderer.on('theme-changed', (_event, isDark) => callback(isDark))
+    const handler = (_event: Electron.IpcRendererEvent, isDark: boolean) => callback(isDark)
+    ipcRenderer.on('theme-changed', handler)
+    // 返回清理函数
+    return () => {
+      ipcRenderer.removeListener('theme-changed', handler)
+    }
   },
 }
 

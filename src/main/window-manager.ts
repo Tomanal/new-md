@@ -44,10 +44,10 @@ export class WindowManager {
       x,
       y,
       webPreferences: {
-        preload: path.join(__dirname, '../preload/index.mjs'),
+        preload: path.join(__dirname, '../preload/index.js'),
         contextIsolation: true,
         nodeIntegration: false,
-        sandbox: false
+        sandbox: true
       },
       show: false,
       title: noteId ? `编辑笔记 - ${noteId}` : '新建笔记',
@@ -57,13 +57,19 @@ export class WindowManager {
     })
 
     // 加载编辑器页面
-    if (process.env.VITE_DEV_SERVER_URL) {
-      await editorWindow.loadURL(`${process.env.VITE_DEV_SERVER_URL}#/editor/${id}`)
-    } else {
-      await editorWindow.loadFile(
-        path.join(__dirname, '../../dist/renderer/index.html'),
-        { hash: `#/editor/${id}` }
-      )
+    try {
+      if (process.env.VITE_DEV_SERVER_URL) {
+        await editorWindow.loadURL(`${process.env.VITE_DEV_SERVER_URL}#/editor/${id}`)
+      } else {
+        await editorWindow.loadFile(
+          path.join(__dirname, '../renderer/index.html'),
+          { hash: `#/editor/${id}` }
+        )
+      }
+    } catch (error) {
+      console.error('Failed to load editor window:', error)
+      editorWindow.close()
+      throw error
     }
 
     // 窗口显示

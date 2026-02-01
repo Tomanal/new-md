@@ -3,7 +3,7 @@ export interface ElectronAPI {
   minimizeWindow: () => void
   maximizeWindow: () => void
   closeWindow: () => void
-  onThemeChanged: (callback: (isDark: boolean) => void) => void
+  onThemeChanged: (callback: (isDark: boolean) => void) => () => void
 }
 
 declare global {

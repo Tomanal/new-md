@@ -3,7 +3,9 @@ import { ipcMain, BrowserWindow } from 'electron'
 export function registerIpcHandlers() {
   // 测试通信
   ipcMain.handle('ping', async () => {
-    console.log('Received ping from renderer')
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Received ping from renderer')
+    }
     return 'pong'
   })
 
@@ -27,5 +29,7 @@ export function registerIpcHandlers() {
     window?.close()
   })
 
-  console.log('IPC handlers registered')
+  if (process.env.NODE_ENV === 'development') {
+    console.log('IPC handlers registered')
+  }
 }

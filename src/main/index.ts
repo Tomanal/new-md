@@ -1,8 +1,8 @@
-import { app, BrowserWindow, nativeTheme, screen } from 'electron'
+import { app, BrowserWindow, nativeTheme, screen, session } from 'electron'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Store from 'electron-store'
-import { WindowManager } from './window-manager.js'
+import { windowManager } from './window-manager.js'
 import { registerIpcHandlers } from './ipc/handlers.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -12,9 +12,6 @@ const store = new Store<{
   windowBounds: { width: number; height: number; x?: number; y?: number }
   isDarkMode: boolean
 }>()
-
-// 窗口管理器
-let windowManager: WindowManager
 
 async function createWindow() {
   // 获取保存的窗口状态或使用默认值
@@ -44,7 +41,7 @@ async function createWindow() {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: true
     },
     show: false,
     alwaysOnTop: true,
@@ -57,10 +54,15 @@ async function createWindow() {
   })
 
   // 加载页面
-  if (process.env.VITE_DEV_SERVER_URL) {
-    await mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL)
-  } else {
-    await mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'))
+  try {
+    if (process.env.VITE_DEV_SERVER_URL) {
+      await mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL)
+    } else {
+      await mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'))
+    }
+  } catch (error) {
+    console.error('Failed to load window content:', error)
+    // 可以在这里显示错误页面或重试
   }
 
   // 窗口显示后记录位置
@@ -87,8 +89,21 @@ async function createWindow() {
 
 // 应用准备就绪
 app.whenReady().then(async () => {
-  // 初始化窗口管理器
-  windowManager = new WindowManager()
+  // 配置 CSP (Content Security Policy)
+  session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+    callback({
+      responseHeaders: {
+        ...details.responseHeaders,
+        'Content-Security-Policy': [
+          "default-src 'self'; " +
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval'; " +
+          "style-src 'self' 'unsafe-inline'; " +
+          "img-src 'self' data: https:; " +
+          "connect-src 'self' ws: wss: http://localhost:* ws://localhost:*"
+        ]
+      }
+    })
+  })
 
   // 注册IPC处理器
   registerIpcHandlers()
@@ -97,9 +112,10 @@ app.whenReady().then(async () => {
   const mainWindow = await createWindow()
   windowManager.setMainWindow(mainWindow)
 
-  app.on('activate', () => {
+  app.on('activate', async () => {
     if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow()
+      const mainWindow = await createWindow()
+      windowManager.setMainWindow(mainWindow)
     }
   })
 })
