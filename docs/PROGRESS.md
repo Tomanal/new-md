@@ -1,7 +1,7 @@
 # NewMD 项目进度
 
-**当前阶段**: Sprint 1 - Electron框架搭建
-**整体完成度**: 15%
+**当前阶段**: Sprint 2 - Markdown编辑器（核心功能完成）
+**整体完成度**: 30%
 
 ---
 
@@ -26,13 +26,19 @@
 - [x] React 渲染进程
 - [x] IPC 通信机制
 - [x] 开发环境配置
+- [x] Sprint 2 规划文档
+- [x] Markdown 双栏编辑器
+- [x] 自动保存机制
+- [x] 文件存储服务
+- [x] 独立窗口编辑
 
 ---
 
 ## 进行中
 
 - [x] Sprint 1: Electron框架搭建 ✅
-- [ ] Sprint 2: Markdown编辑器开发
+- [x] Sprint 2: Markdown编辑器 ✅
+- [ ] Sprint 3: 历史笔记列表
 
 ---
 
@@ -40,11 +46,11 @@
 
 ### Phase 1 - MVP (正在进行)
 - [x] 基础Electron应用框架 ✅
-- [ ] MD编辑器 (新建、编辑、自动保存)
+- [x] MD编辑器 (新建、编辑、自动保存) ✅
 - [ ] 看板主界面框架
 - [ ] 日历模块基础
 - [ ] TodoList基础
-- [ ] 数据持久化
+- [ ] 历史笔记列表
 
 ### Phase 2 - 增强
 - [ ] 事件倒数模块
@@ -70,7 +76,9 @@
 
 | 日期 | 内容 | 作者 |
 |------|------|------|
+| 2026-02-01 | 完成 Sprint 2 Markdown编辑器 | Claude |
 | 2026-02-01 | 完成 Sprint 1 Electron框架搭建 | Claude + Terminal-X |
+| 2026-02-01 | 创建 Sprint 2 规划文档 | Claude |
 | 2026-02-01 | 创建 Sprint 1 规划文档 | Claude |
 | 2026-02-01 | 初始化项目文档系统 | Terminal-X |
 | 2026-02-01 | 创建需求文档 | Terminal-X |
