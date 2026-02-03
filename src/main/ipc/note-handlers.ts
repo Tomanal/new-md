@@ -68,12 +68,28 @@ async function handleCheckNote(
   }
 }
 
+async function handleDeleteNote(
+  _event: IpcMainInvokeEvent,
+  filename: string
+): Promise<void> {
+  try {
+    await noteService.deleteNote(filename)
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Deleted note:', filename)
+    }
+  } catch (error) {
+    console.error('Failed to delete note:', error)
+    throw error
+  }
+}
+
 export function registerNoteHandlers(): void {
   ipcMain.handle('note:create', handleCreateNote)
   ipcMain.handle('note:save', handleSaveNote)
   ipcMain.handle('note:read', handleReadNote)
   ipcMain.handle('note:list', handleListNotes)
   ipcMain.handle('note:exists', handleCheckNote)
+  ipcMain.handle('note:delete', handleDeleteNote)
 
   if (process.env.NODE_ENV === 'development') {
     console.log('Note IPC handlers registered')

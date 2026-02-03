@@ -23,6 +23,7 @@ export interface ElectronAPI {
   readNote: (filename: string) => Promise<string>
   listNotes: () => Promise<NoteInfo[]>
   checkNoteExists: (filename: string) => Promise<boolean>
+  deleteNote: (filename: string) => Promise<void>
 }
 
 declare global {

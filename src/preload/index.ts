@@ -26,6 +26,7 @@ const electronAPI = {
   readNote: (filename: string) => ipcRenderer.invoke('note:read', filename),
   listNotes: () => ipcRenderer.invoke('note:list'),
   checkNoteExists: (filename: string) => ipcRenderer.invoke('note:exists', filename),
+  deleteNote: (filename: string) => ipcRenderer.invoke('note:delete', filename),
 }
 
 // 暴露API到渲染进程

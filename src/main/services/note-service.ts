@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, readdir, stat, access } from 'fs/promises'
+import { readFile, writeFile, mkdir, readdir, stat, access, unlink } from 'fs/promises'
 import path from 'node:path'
 import { app } from 'electron'
 
@@ -110,6 +110,23 @@ export class NoteService {
     } catch {
       return false
     }
+  }
+
+  async deleteNote(filename: string): Promise<void> {
+    if (!this.isValidFilename(filename)) {
+      throw new Error('Invalid filename')
+    }
+
+    const filepath = path.join(this.notesDir, filename)
+
+    // 验证文件在notes目录内
+    const resolvedPath = path.resolve(filepath)
+    const resolvedNotesDir = path.resolve(this.notesDir)
+    if (!resolvedPath.startsWith(resolvedNotesDir)) {
+      throw new Error('Access denied')
+    }
+
+    await unlink(filepath)
   }
 
   private isValidFilename(filename: string): boolean {
