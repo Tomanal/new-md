@@ -1,0 +1,43 @@
+# AI协作临时文件
+docx_for_ai/drafts/
+docx_for_ai/worker/work/
+
+# 构建输出
+dist/
+build/
+out/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 依赖
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Electron
+.electron/
+
+# 本地数据
+*.db
+*.sqlite
+
+# 测试覆盖
+.coverage/
+coverage/
+
+# 操作系统
+.DS_Store
+Thumbs.db

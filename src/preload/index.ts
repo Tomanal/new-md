@@ -19,6 +19,13 @@ const electronAPI = {
       ipcRenderer.removeListener('theme-changed', handler)
     }
   },
+
+  // 笔记相关
+  createNote: () => ipcRenderer.invoke('note:create'),
+  saveNote: (filename: string, content: string) => ipcRenderer.invoke('note:save', filename, content),
+  readNote: (filename: string) => ipcRenderer.invoke('note:read', filename),
+  listNotes: () => ipcRenderer.invoke('note:list'),
+  checkNoteExists: (filename: string) => ipcRenderer.invoke('note:exists', filename),
 }
 
 // 暴露API到渲染进程
