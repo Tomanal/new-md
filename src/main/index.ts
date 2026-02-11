@@ -1,4 +1,4 @@
-import { app, BrowserWindow, nativeTheme, screen, session } from 'electron'
+import { app, BrowserWindow, screen, session } from 'electron'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Store from 'electron-store'
@@ -14,29 +14,24 @@ const store = new Store<{
 }>()
 
 async function createWindow() {
-  // 获取保存的窗口状态或使用默认值
-  const savedBounds = store.get('windowBounds')
-
   // 获取主显示器尺寸
   const primaryDisplay = screen.getPrimaryDisplay()
-  const { width: screenWidth } = primaryDisplay.workAreaSize
+  const { width: screenWidth, height: screenHeight } = primaryDisplay.workAreaSize
 
-  // 默认窗口尺寸 (靠右侧)
-  const defaultBounds = {
-    width: 400,
-    height: 700,
-    x: screenWidth - 420,
-    y: 50
-  }
+  // 窗口尺寸
+  const windowWidth = 1200
+  const windowHeight = 800
 
-  const bounds = savedBounds || defaultBounds
+  // 计算居中位置
+  const centerX = Math.round((screenWidth - windowWidth) / 2)
+  const centerY = Math.round((screenHeight - windowHeight) / 2)
 
   // 创建主窗口（看板）
   const mainWindow = new BrowserWindow({
-    width: bounds.width,
-    height: bounds.height,
-    x: bounds.x,
-    y: bounds.y,
+    width: windowWidth,
+    height: windowHeight,
+    x: centerX,
+    y: centerY,
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
@@ -44,33 +39,43 @@ async function createWindow() {
       sandbox: true
     },
     show: false,
-    alwaysOnTop: true,
-    frame: false,
+    alwaysOnTop: false,
+    frame: true,
     transparent: false,
     resizable: true,
-    minimizable: false,
-    maximizable: false,
-    titleBarStyle: 'hidden'
+    minimizable: true,
+    maximizable: true,
+    title: 'NewMD - 智能看板笔记应用'
   })
 
   // 加载页面
   try {
     if (process.env.VITE_DEV_SERVER_URL) {
+      console.log('Loading dev server URL:', process.env.VITE_DEV_SERVER_URL)
       await mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL)
     } else {
+      console.log('Loading production build')
       await mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'))
     }
+    console.log('Window content loaded successfully')
+    // 加载完成后显示窗口
+    mainWindow.show()
+    console.log('Window shown')
   } catch (error) {
     console.error('Failed to load window content:', error)
-    // 可以在这里显示错误页面或重试
+    // 显示错误窗口
+    mainWindow.loadURL(`data:text/html,<h1>Load Error</h1><pre>${error}</pre>`)
+    mainWindow.show()
   }
 
-  // 窗口显示后记录位置
-  mainWindow.on('ready-to-show', () => {
-    mainWindow.show()
-    // 根据系统设置主题
-    const isDark = nativeTheme.shouldUseDarkColors
-    mainWindow.webContents.send('theme-changed', isDark)
+  // 调试：监听加载失败
+  mainWindow.webContents.on('did-fail-load', (_event, errorCode, errorDescription) => {
+    console.error('Failed to load:', errorCode, errorDescription)
+  })
+
+  // 调试：监听加载完成
+  mainWindow.webContents.on('did-finish-load', () => {
+    console.log('Window finished loading')
   })
 
   // 窗口关闭时保存状态
