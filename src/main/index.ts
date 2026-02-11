@@ -17,6 +17,14 @@ async function createWindow() {
   // 获取主显示器尺寸
   const primaryDisplay = screen.getPrimaryDisplay()
   const { width: screenWidth, height: screenHeight } = primaryDisplay.workAreaSize
+  const { scaleFactor } = primaryDisplay
+
+  console.log('Display info:', {
+    screenWidth,
+    screenHeight,
+    scaleFactor,
+    bounds: primaryDisplay.bounds
+  })
 
   // 窗口尺寸
   const windowWidth = 1200
@@ -60,7 +68,17 @@ async function createWindow() {
     console.log('Window content loaded successfully')
     // 加载完成后显示窗口
     mainWindow.show()
-    console.log('Window shown')
+    mainWindow.focus()
+    mainWindow.restore() // 确保不是最小化状态
+    mainWindow.setAlwaysOnTop(true) // 临时置顶确保能看到
+    setTimeout(() => mainWindow.setAlwaysOnTop(false), 1000) // 1秒后取消置顶
+    console.log('Window shown, focused, restored')
+    console.log('Window bounds:', mainWindow.getBounds())
+    console.log('Window isVisible:', mainWindow.isVisible())
+    console.log('Window isMinimized:', mainWindow.isMinimized())
+
+    // 打开开发者工具帮助调试
+    mainWindow.webContents.openDevTools()
   } catch (error) {
     console.error('Failed to load window content:', error)
     // 显示错误窗口
@@ -91,6 +109,10 @@ async function createWindow() {
 
   return mainWindow
 }
+
+// 配置高DPI支持
+app.commandLine.appendSwitch('high-dpi-support', '1')
+app.commandLine.appendSwitch('force-device-scale-factor', '1')
 
 // 应用准备就绪
 app.whenReady().then(async () => {
