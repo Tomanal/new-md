@@ -36,8 +36,8 @@ async function createWindow() {
 
   // 创建主窗口（看板）
   const mainWindow = new BrowserWindow({
-    width: windowWidth,
-    height: windowHeight,
+    width: 1400,
+    height: 900,
     x: centerX,
     y: centerY,
     webPreferences: {
@@ -47,13 +47,12 @@ async function createWindow() {
       sandbox: true
     },
     show: false,
-    alwaysOnTop: false,
-    frame: true,
+    frame: false, // 使用自定义标题栏，移除系统边框
     transparent: false,
     resizable: true,
     minimizable: true,
     maximizable: true,
-    title: 'NewMD - 智能看板笔记应用'
+    title: 'NewMD'
   })
 
   // 加载页面
