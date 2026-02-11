@@ -83,6 +83,29 @@ async function handleDeleteNote(
   }
 }
 
+async function handleOpenNote(
+  _event: IpcMainInvokeEvent,
+  filename: string
+): Promise<void> {
+  try {
+    // 检查笔记是否存在
+    const exists = await noteService.noteExists(filename)
+    if (!exists) {
+      throw new Error(`Note not found: ${filename}`)
+    }
+
+    // 创建编辑器窗口
+    await windowManager.createEditorWindow(filename)
+
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Opened note:', filename)
+    }
+  } catch (error) {
+    console.error('Failed to open note:', error)
+    throw error
+  }
+}
+
 export function registerNoteHandlers(): void {
   ipcMain.handle('note:create', handleCreateNote)
   ipcMain.handle('note:save', handleSaveNote)
@@ -90,6 +113,7 @@ export function registerNoteHandlers(): void {
   ipcMain.handle('note:list', handleListNotes)
   ipcMain.handle('note:exists', handleCheckNote)
   ipcMain.handle('note:delete', handleDeleteNote)
+  ipcMain.handle('note:open', handleOpenNote)
 
   if (process.env.NODE_ENV === 'development') {
     console.log('Note IPC handlers registered')

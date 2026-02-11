@@ -50,9 +50,10 @@ function Home() {
 
   const handleOpenNote = async (filename: string) => {
     try {
-      await window.electronAPI.createNote()
+      await window.electronAPI.openNote(filename)
     } catch (error) {
       console.error('Failed to open note:', error)
+      alert('打开笔记失败')
     }
   }
 

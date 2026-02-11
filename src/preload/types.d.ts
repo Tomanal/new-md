@@ -24,6 +24,7 @@ export interface ElectronAPI {
   listNotes: () => Promise<NoteInfo[]>
   checkNoteExists: (filename: string) => Promise<boolean>
   deleteNote: (filename: string) => Promise<void>
+  openNote: (filename: string) => Promise<void>
 }
 
 declare global {
