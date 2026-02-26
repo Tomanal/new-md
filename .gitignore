@@ -1,11 +1,15 @@
 # AI协作临时文件
-docx_for_ai/drafts/
-docx_for_ai/worker/work/
+docx_for_ai/
+materials/
+材料/
 
 # 构建输出
 dist/
 build/
 out/
+
+# 打包产物
+release/
 
 # 环境变量
 .env
@@ -30,6 +34,13 @@ yarn-error.log*
 # Electron
 .electron/
 
+# 运行时用户数据（不进入版本控制）
+markdown-files/
+boards/
+docs/资讯归档/
+settings.json
+rss-agent-state.json
+
 # 本地数据
 *.db
 *.sqlite
@@ -37,6 +48,14 @@ yarn-error.log*
 # 测试覆盖
 .coverage/
 coverage/
+
+# 调试/测试临时文件
+*.py
+test-*/
+test_*/
+screenshots/
+debug-*
+diagnose-*
 
 # 操作系统
 .DS_Store

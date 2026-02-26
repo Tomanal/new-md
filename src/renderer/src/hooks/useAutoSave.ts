@@ -25,6 +25,7 @@ export function useAutoSave({
   const intervalRef = useRef<NodeJS.Timeout | null>(null)
   const lastSavedContentRef = useRef<string>(content)
   const isFirstRender = useRef(true)
+  const previousFilenameRef = useRef<string | null>(filename)
 
   const triggerSave = useCallback(async (): Promise<void> => {
     if (content === lastSavedContentRef.current && currentFilename) {
@@ -43,6 +44,28 @@ export function useAutoSave({
       setSaveStatus('unsaved')
     }
   }, [content, currentFilename, onSave])
+
+  // 文件切换检测：取消待保存的内容，重置状态
+  useEffect(() => {
+    // 检测文件名是否变化（文件切换）
+    if (previousFilenameRef.current !== filename) {
+      console.log('[useAutoSave] File switched, canceling pending saves')
+
+      // 取消待保存的定时器
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current)
+        debounceRef.current = null
+      }
+
+      // 重置状态
+      lastSavedContentRef.current = content
+      setCurrentFilename(filename)
+      setSaveStatus('saved')
+
+      // 更新引用
+      previousFilenameRef.current = filename
+    }
+  }, [filename, content])
 
   // 防抖保存
   useEffect(() => {

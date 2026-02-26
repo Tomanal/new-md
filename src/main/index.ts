@@ -1,9 +1,15 @@
-import { app, BrowserWindow, screen, session } from 'electron'
+import { app, BrowserWindow, net, protocol, screen, session } from 'electron'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Store from 'electron-store'
 import { windowManager } from './window-manager.js'
 import { registerIpcHandlers } from './ipc/handlers.js'
+import { fileWatcherService } from './services/file-watcher.js'
+import { boardService } from './services/board-service.js'
+import { startApiServer, stopApiServer } from './services/api-server.js'
+import { createTray, destroyTray } from './services/tray-service.js'
+import { getBaseDir, getDocsDir } from './services/app-paths.js'
+import { rssAgent } from './services/rss-agent.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -44,7 +50,8 @@ async function createWindow() {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true
+      sandbox: true,
+      webviewTag: true
     },
     show: false,
     frame: false, // 使用自定义标题栏，移除系统边框
@@ -68,16 +75,11 @@ async function createWindow() {
     // 加载完成后显示窗口
     mainWindow.show()
     mainWindow.focus()
-    mainWindow.restore() // 确保不是最小化状态
-    mainWindow.setAlwaysOnTop(true) // 临时置顶确保能看到
-    setTimeout(() => mainWindow.setAlwaysOnTop(false), 1000) // 1秒后取消置顶
-    console.log('Window shown, focused, restored')
-    console.log('Window bounds:', mainWindow.getBounds())
-    console.log('Window isVisible:', mainWindow.isVisible())
-    console.log('Window isMinimized:', mainWindow.isMinimized())
 
-    // 打开开发者工具帮助调试
-    mainWindow.webContents.openDevTools()
+    // 开发模式下打开开发者工具
+    if (process.env.VITE_DEV_SERVER_URL) {
+      mainWindow.webContents.openDevTools()
+    }
   } catch (error) {
     console.error('Failed to load window content:', error)
     // 显示错误窗口
@@ -113,30 +115,93 @@ async function createWindow() {
 app.commandLine.appendSwitch('high-dpi-support', '1')
 app.commandLine.appendSwitch('force-device-scale-factor', '1')
 
+// 单实例锁定
+const gotTheLock = app.requestSingleInstanceLock()
+if (!gotTheLock) {
+  app.quit()
+} else {
+  // 第二个实例启动时，提取 .md 文件路径并在已有实例中打开
+  app.on('second-instance', (_event, argv) => {
+    const mdFile = argv.find(arg => arg.endsWith('.md') && !arg.startsWith('-'))
+    if (mdFile) {
+      const absolutePath = path.resolve(mdFile)
+      windowManager.createEditorWindow(`ext:${absolutePath}`)
+    }
+    // 聚焦主窗口
+    const mainWindow = windowManager.getMainWindow()
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) mainWindow.restore()
+      mainWindow.focus()
+    }
+  })
+}
+
 // 应用准备就绪
 app.whenReady().then(async () => {
-  // 配置 CSP (Content Security Policy)
+  // 注册自定义协议：docs-asset:// 用于在渲染器中安全访问文档资源（图片等）
+  protocol.handle('docs-asset', (request) => {
+    const relativePath = decodeURIComponent(request.url.replace('docs-asset://', ''))
+    const filePath = path.join(getDocsDir(), relativePath)
+    // 安全检查：确保路径在 docs 目录内
+    if (!path.resolve(filePath).startsWith(path.resolve(getDocsDir()))) {
+      return new Response('Forbidden', { status: 403 })
+    }
+    return net.fetch('file:///' + filePath.replace(/\\/g, '/'))
+  })
+
+  // 配置 CSP (Content Security Policy) - 只对应用自身页面生效
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
-    callback({
-      responseHeaders: {
-        ...details.responseHeaders,
-        'Content-Security-Policy': [
-          "default-src 'self'; " +
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval'; " +
-          "style-src 'self' 'unsafe-inline'; " +
-          "img-src 'self' data: https:; " +
-          "connect-src 'self' ws: wss: http://localhost:* ws://localhost:*"
-        ]
-      }
-    })
+    // 不对 webview 加载的外部页面施加 CSP
+    const isAppPage = details.url.startsWith('http://localhost:') || details.url.startsWith('file://')
+    if (isAppPage) {
+      callback({
+        responseHeaders: {
+          ...details.responseHeaders,
+          'Content-Security-Policy': [
+            "default-src 'self'; " +
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval'; " +
+            "style-src 'self' 'unsafe-inline'; " +
+            "img-src 'self' data: https: file: docs-asset:; " +
+            "connect-src 'self' ws: wss: http://localhost:* ws://localhost:*; " +
+            "frame-src *"
+          ]
+        }
+      })
+    } else {
+      callback({ responseHeaders: details.responseHeaders })
+    }
   })
 
   // 注册IPC处理器
   registerIpcHandlers()
 
+  // 启动文件监听
+  const baseDir = getBaseDir()
+  fileWatcherService.start(baseDir)
+
+  // 确保默认看板存在
+  await boardService.ensureDefaultBoard()
+
+  // 启动本地 API 服务器（供 LLM 访问）
+  await startApiServer()
+
+  // 启动 RSS 自动整理智能体
+  await rssAgent.loadState()
+  rssAgent.start()
+
   // 创建主窗口
   const mainWindow = await createWindow()
   windowManager.setMainWindow(mainWindow)
+
+  // 创建系统托盘
+  createTray()
+
+  // 检查启动参数中是否有 .md 文件（文件关联双击打开）
+  const mdFileArg = process.argv.find(arg => arg.endsWith('.md') && !arg.startsWith('-'))
+  if (mdFileArg) {
+    const absolutePath = path.resolve(mdFileArg)
+    windowManager.createEditorWindow(`ext:${absolutePath}`)
+  }
 
   app.on('activate', async () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -148,6 +213,10 @@ app.whenReady().then(async () => {
 
 // 所有窗口关闭时退出
 app.on('window-all-closed', () => {
+  void fileWatcherService.stop()
+  void stopApiServer()
+  rssAgent.stop()
+  destroyTray()
   if (process.platform !== 'darwin') {
     app.quit()
   }

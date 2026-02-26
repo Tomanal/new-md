@@ -56,14 +56,26 @@ export class WindowManager {
       maximizable: true
     })
 
-    // 加载编辑器页面
+    // 先注册监听器，再加载页面（避免竞态条件）
+    editorWindow.on('ready-to-show', () => {
+      editorWindow.show()
+      editorWindow.focus()
+    })
+
+    // 窗口关闭时清理
+    editorWindow.on('closed', () => {
+      this.editorWindows.delete(id)
+    })
+
+    // 加载独立编辑器页面（无侧边栏）
     try {
+      const encodedId = encodeURIComponent(id)
       if (process.env.VITE_DEV_SERVER_URL) {
-        await editorWindow.loadURL(`${process.env.VITE_DEV_SERVER_URL}#/editor/${id}`)
+        await editorWindow.loadURL(`${process.env.VITE_DEV_SERVER_URL}#/standalone/${encodedId}`)
       } else {
         await editorWindow.loadFile(
           path.join(__dirname, '../renderer/index.html'),
-          { hash: `#/editor/${id}` }
+          { hash: `#/standalone/${encodedId}` }
         )
       }
     } catch (error) {
@@ -71,16 +83,6 @@ export class WindowManager {
       editorWindow.close()
       throw error
     }
-
-    // 窗口显示
-    editorWindow.on('ready-to-show', () => {
-      editorWindow.show()
-    })
-
-    // 窗口关闭时清理
-    editorWindow.on('closed', () => {
-      this.editorWindows.delete(id)
-    })
 
     this.editorWindows.set(id, editorWindow)
     return editorWindow

@@ -1,0 +1,315 @@
+/* ===================================
+   NewMD - Milkdown Editor Styles
+   Clean & Stable
+   =================================== */
+
+/* === Container === */
+/* Typora 式容器：稳定、固定、无抖动 */
+.milkdown-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  /* 防止容器本身的布局变化 */
+  box-sizing: border-box !important;
+  position: relative !important;
+}
+
+.milkdown-container .milkdown {
+  flex: 1;
+  overflow: auto;
+  background: #ffffff;
+  position: relative;
+  /* 确保滚动条出现时不影响内容宽度 */
+  overflow-y: scroll !important;
+  box-sizing: border-box !important;
+}
+
+/* === Crepe Theme Override === */
+.milkdown-container .milkdown {
+  --crepe-color-background: #ffffff;
+  --crepe-color-on-background: #1a1a1a;
+  --crepe-color-surface: #f9fafb;
+  --crepe-color-on-surface: #374151;
+  --crepe-color-outline: #e5e7eb;
+  --crepe-color-primary: #3b82f6;
+  --crepe-color-inline-code: #ec4899;
+
+  --crepe-font-default: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --crepe-font-code: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+/* === ProseMirror Editor === */
+/* 最简化配置：只保留基础布局 */
+.milkdown-container .milkdown .ProseMirror {
+  padding: 3rem 4rem;
+  max-width: 850px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100%;
+  color: #1a1a1a;
+}
+
+/* 确保所有子元素使用 border-box */
+.milkdown-container .milkdown .ProseMirror * {
+  box-sizing: border-box;
+}
+
+/* === Focus === */
+.milkdown-container .milkdown .ProseMirror-focused {
+  outline: none;
+}
+
+/* 确保编辑器在焦点改变时不发生布局变化 */
+.milkdown-container .milkdown .ProseMirror-focused {
+  outline: none !important;
+  /* 不添加任何边框或阴影 */
+}
+
+/* === Typography === */
+.milkdown-container .milkdown .ProseMirror h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  color: #111827;
+  line-height: 1.3;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.milkdown-container .milkdown .ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.milkdown-container .milkdown .ProseMirror h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.625rem;
+  color: #374151;
+  line-height: 1.4;
+}
+
+/* 段落：稳定的间距，确保正常换行 */
+.milkdown-container .milkdown .ProseMirror p {
+  margin: 0.5rem 0;
+  line-height: 1.7;
+  color: #374151;
+}
+
+/* 确保空段落有高度（修复连续换行问题） */
+.milkdown-container .milkdown .ProseMirror p:empty {
+  min-height: 1.7em; /* 一行的高度 */
+}
+
+/* 空段落的 ::before 伪元素，防止塌陷 */
+.milkdown-container .milkdown .ProseMirror p:empty::before {
+  content: '\00a0'; /* 不换行空格 */
+  visibility: hidden;
+}
+
+.milkdown-container .milkdown .ProseMirror strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.milkdown-container .milkdown .ProseMirror em {
+  font-style: italic;
+}
+
+/* === Lists === */
+/* 稳定的列表间距，防止布局抖动 */
+.milkdown-container .milkdown .ProseMirror ul,
+.milkdown-container .milkdown .ProseMirror ol {
+  padding-left: 1.5rem !important;
+  margin: 0.75rem 0 !important;
+  box-sizing: border-box !important;
+}
+
+.milkdown-container .milkdown .ProseMirror li {
+  margin: 0.25rem 0 !important;
+  padding: 0 !important;
+  line-height: 1.7 !important;
+  box-sizing: border-box !important;
+  min-height: calc(16px * 1.7 + 0.5rem) !important;
+}
+
+/* === Blockquote === */
+.milkdown-container .milkdown .ProseMirror blockquote {
+  border-left: 4px solid #3b82f6 !important;
+  background: #eff6ff !important;
+  padding: 0.75rem 1rem !important;
+  margin: 1rem 0 !important;
+  border-radius: 0 4px 4px 0 !important;
+  color: #1f2937 !important;
+  box-sizing: border-box !important;
+}
+
+/* === Code === */
+/* 行内代码：固定样式，无抖动 */
+.milkdown-container .milkdown .ProseMirror code {
+  background: #f3f4f6 !important;
+  color: #ec4899 !important;
+  padding: 0.2em 0.4em !important;
+  border-radius: 4px !important;
+  font-size: 0.9em !important;
+  font-family: var(--crepe-font-code) !important;
+  box-sizing: border-box !important;
+  /* 防止代码导致行高变化 */
+  vertical-align: baseline !important;
+  display: inline !important;
+}
+
+/* 代码块：稳定布局 */
+.milkdown-container .milkdown .ProseMirror pre {
+  background: #1f2937 !important;
+  border-radius: 8px !important;
+  padding: 1rem !important;
+  margin: 1rem 0 !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+  /* 防止滚动条导致布局变化 */
+  overflow-y: hidden !important;
+}
+
+.milkdown-container .milkdown .ProseMirror pre code {
+  background: transparent !important;
+  color: #e5e7eb !important;
+  padding: 0 !important;
+  font-size: 0.9em !important;
+  box-sizing: border-box !important;
+  display: block !important;
+}
+
+/* === Links === */
+.milkdown-container .milkdown .ProseMirror a {
+  color: #3b82f6 !important;
+  text-decoration: underline !important;
+}
+
+.milkdown-container .milkdown .ProseMirror a:hover {
+  color: #2563eb !important;
+}
+
+/* === Tables === */
+.milkdown-container .milkdown .ProseMirror table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: 1rem 0 !important;
+}
+
+.milkdown-container .milkdown .ProseMirror th,
+.milkdown-container .milkdown .ProseMirror td {
+  border: 1px solid #e5e7eb !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.milkdown-container .milkdown .ProseMirror th {
+  background: #f9fafb !important;
+  font-weight: 600 !important;
+}
+
+/* === HR === */
+.milkdown-container .milkdown .ProseMirror hr {
+  border: none !important;
+  height: 1px !important;
+  background: #e5e7eb !important;
+  margin: 2rem 0 !important;
+}
+
+/* === Images === */
+.milkdown-container .milkdown .ProseMirror img {
+  max-width: 100% !important;
+  border-radius: 8px !important;
+  margin: 1rem 0 !important;
+}
+
+/* === Selection === */
+.milkdown-container .milkdown .ProseMirror ::selection {
+  background: #bfdbfe !important;
+}
+
+/* === Placeholder === */
+/* Typora 式占位符：不影响布局 */
+.milkdown-container .milkdown .ProseMirror p.is-empty:first-child::before {
+  content: '开始输入...';
+  color: #d1d5db;
+  pointer-events: none;
+  position: absolute;
+  left: 4rem; /* 匹配 padding-left */
+  /* 防止占位符影响布局 */
+  display: inline-block;
+  height: 0;
+  overflow: visible;
+}
+
+/* === Focus === */
+/* 焦点状态：完全无边框，无布局变化 */
+.milkdown-container .milkdown .ProseMirror-focused {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* === Container Stability === */
+/* 确保容器自身稳定 */
+.milkdown-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  /* 防止容器本身的布局变化 */
+  box-sizing: border-box !important;
+  position: relative !important;
+}
+
+.milkdown-container .milkdown {
+  flex: 1;
+  overflow: auto;
+  background: #ffffff;
+  position: relative;
+  /* 确保滚动条出现时不影响内容宽度 */
+  overflow-y: scroll !important;
+  box-sizing: border-box !important;
+}
+
+/* === Scrollbar === */
+.milkdown-container .milkdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.milkdown-container .milkdown::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+.milkdown-container .milkdown::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* === Hide Crepe UI Elements === */
+/* 隐藏块操作手柄和斜杠菜单 */
+.milkdown-container .milkdown .milkdown-block-handle,
+.milkdown-container .milkdown .milkdown-slash-menu {
+  display: none !important;
+}
+
+/* 气泡菜单：只在选中文字时显示，否则隐藏 */
+.milkdown-container .milkdown .milkdown-bubble-menu {
+  display: none !important;
+}
+
+/* 只有当编辑器有选中内容时才显示气泡菜单 */
+.milkdown-container .milkdown .ProseMirror-selectednode + .milkdown-bubble-menu,
+.milkdown-container .milkdown .ProseMirror::selection + .milkdown-bubble-menu {
+  display: block !important;
+}

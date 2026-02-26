@@ -7,9 +7,9 @@ interface EditorHeaderProps {
 }
 
 const statusConfig = {
-  saved: { text: '已保存', color: 'text-green-500', dot: 'bg-green-500' },
-  saving: { text: '保存中...', color: 'text-yellow-500', dot: 'bg-yellow-500' },
-  unsaved: { text: '未保存', color: 'text-orange-500', dot: 'bg-orange-500' },
+  saved: { text: '已保存', color: 'text-emerald-600', dot: 'bg-emerald-500' },
+  saving: { text: '保存中', color: 'text-amber-600', dot: 'bg-amber-500' },
+  unsaved: { text: '未保存', color: 'text-rose-600', dot: 'bg-rose-500' },
 }
 
 export const EditorHeader: React.FC<EditorHeaderProps> = ({
@@ -20,7 +20,7 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({
   const status = statusConfig[saveStatus]
 
   return (
-    <header className="h-12 bg-gray-800 text-white flex items-center justify-between px-4 drag-region">
+    <header className="h-12 bg-slate-900 text-slate-100 flex items-center justify-between px-4 drag-region">
       <div className="flex items-center gap-4">
         <h1 className="text-sm font-medium truncate max-w-md">
           {filename ? filename.replace('.md', '') : '新建笔记'}
@@ -31,10 +31,10 @@ export const EditorHeader: React.FC<EditorHeaderProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center gap-2 no-drag">
+      <div className="no-drag">
         <button
           onClick={onClose}
-          className="w-8 h-8 hover:bg-red-600 rounded flex items-center justify-center transition-colors"
+          className="w-8 h-8 hover:bg-rose-600 rounded flex items-center justify-center transition-colors"
           title="关闭"
         >
           ×
