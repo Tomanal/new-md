@@ -1,4 +1,4 @@
-export type WidgetType = 'tasks' | 'calendar' | 'reminders' | 'memo' | 'recent-files' | 'todos' | 'weather' | 'custom-view' | 'rss-feed'
+export type WidgetType = 'tasks' | 'calendar' | 'reminders' | 'memo' | 'recent-files' | 'todos' | 'weather' | 'custom-view' | 'rss-feed' | 'countdown'
 
 export type TaskStatus = 'todo' | 'doing' | 'blocked' | 'done'
 
@@ -162,6 +162,27 @@ export interface RssFeedData {
   lastFetch: string
 }
 
+/** 倒数事件的强调色（对应组件内的一套配色映射） */
+export type CountdownColor = 'amber' | 'blue' | 'rose' | 'emerald' | 'violet' | 'slate'
+
+export interface CountdownItem {
+  id: string
+  title: string
+  /** 目标时间，ISO 字符串。allDay 时只取日期部分 */
+  targetDate: string
+  allDay?: boolean
+  color?: CountdownColor
+  /** 置顶（重要事件标记） */
+  pinned?: boolean
+  /** 若由日历事件导入，记录来源事件 id，避免重复导入 */
+  linkedEventId?: string
+  createdAt: string
+}
+
+export interface CountdownData {
+  items: CountdownItem[]
+}
+
 /** Widget 默认配置 */
 export const WIDGET_DEFAULTS: Record<WidgetType, { w: number; h: number; minW: number; minH: number; title: string; dataFile: string }> = {
   'tasks':        { w: 6, h: 5, minW: 4, minH: 3, title: '任务视图', dataFile: 'tasks.json' },
@@ -173,4 +194,5 @@ export const WIDGET_DEFAULTS: Record<WidgetType, { w: number; h: number; minW: n
   'weather':      { w: 4, h: 4, minW: 3, minH: 3, title: '天气', dataFile: 'weather.json' },
   'custom-view':  { w: 6, h: 4, minW: 3, minH: 3, title: '自定义视图', dataFile: 'custom-view.json' },
   'rss-feed':     { w: 6, h: 5, minW: 4, minH: 3, title: '资讯订阅', dataFile: 'rss-feed.json' },
+  'countdown':    { w: 4, h: 4, minW: 3, minH: 3, title: '事件倒数', dataFile: 'countdown.json' },
 }

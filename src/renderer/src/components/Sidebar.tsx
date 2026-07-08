@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAppStore } from '../stores/app-store'
 import { formatDateTime, formatBytes } from '../utils/format'
-import { FolderOpen, FileText, Plus, LayoutDashboard, ChevronDown, ChevronRight, Trash2, Edit2, FolderInput, Clock, BookOpen, Sparkles, Folder, X } from 'lucide-react'
+import { FolderOpen, FileText, Plus, LayoutDashboard, ChevronDown, ChevronRight, Trash2, Edit2, FolderInput, Clock, BookOpen, Sparkles, Folder, X, Settings, Sun, Moon } from 'lucide-react'
 import RenameModal from './RenameModal'
 import BoardPresetPicker from './BoardPresetPicker'
 import { toast } from './Toast'
@@ -42,7 +42,7 @@ function DocTreeNode({ name, fullPath, docs, categories, expandedCategories, set
           if (isExpanded) next.delete(fullPath); else next.add(fullPath)
           setExpandedCategories(next)
         }}
-        className="flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs text-slate-500 hover:bg-emerald-50/50 transition-colors"
+        className="flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs text-slate-500 hover:bg-emerald-50/50 transition-colors dark:text-slate-400 dark:hover:bg-slate-800/60"
         style={{ paddingLeft: `${depth * 12 + 10}px` }}
       >
         {isExpanded ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
@@ -75,7 +75,7 @@ function DocTreeNode({ name, fullPath, docs, categories, expandedCategories, set
             </div>
           ))}
           {childDirs.length === 0 && directDocs.length === 0 && (
-            <div className="text-[10px] text-slate-300" style={{ paddingLeft: `${(depth + 1) * 12 + 10}px` }}>空目录</div>
+            <div className="text-[10px] text-slate-300 dark:text-slate-600" style={{ paddingLeft: `${(depth + 1) * 12 + 10}px` }}>空目录</div>
           )}
         </div>
       )}
@@ -125,7 +125,7 @@ function DocItem({ doc, onDelete }: {
 }) {
   return (
     <div
-      className="group flex items-center gap-2 rounded-lg px-2.5 py-1.5 cursor-pointer text-slate-600 hover:bg-emerald-50/60 transition-colors"
+      className="group flex items-center gap-2 rounded-lg px-2.5 py-1.5 cursor-pointer text-slate-600 hover:bg-emerald-50/60 transition-colors dark:text-slate-300 dark:hover:bg-slate-800/60"
       onClick={() => {
         if (window.electronAPI?.getDocsDirectory) {
           window.electronAPI.getDocsDirectory().then((dir) => {
@@ -136,7 +136,7 @@ function DocItem({ doc, onDelete }: {
         }
       }}
     >
-      <BookOpen size={13} className="flex-shrink-0 text-emerald-500" />
+      <BookOpen size={13} className="flex-shrink-0 text-emerald-500 dark:text-emerald-400" />
       <div className="min-w-0 flex-1 truncate">
         <div className="truncate text-sm">{doc.title}</div>
         <div className="text-[10px] text-slate-400">{formatDateTime(doc.updatedAt)} · {formatBytes(doc.size)}</div>
@@ -150,7 +150,7 @@ function DocItem({ doc, onDelete }: {
             }).catch(() => {})
           }
         }}
-        className="ml-auto hidden flex-shrink-0 h-5 w-5 items-center justify-center rounded text-slate-400 hover:text-rose-500 group-hover:flex"
+        className="ml-auto hidden flex-shrink-0 h-5 w-5 items-center justify-center rounded text-slate-400 hover:text-rose-500 group-hover:flex dark:hover:text-rose-400"
       >
         <Trash2 size={12} />
       </button>
@@ -161,7 +161,7 @@ function DocItem({ doc, onDelete }: {
 export default function Sidebar() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { boards, notes, notesDirectory } = useAppStore()
+  const { boards, notes, notesDirectory, isDark } = useAppStore()
   const [boardsExpanded, setBoardsExpanded] = useState(true)
   const [notesExpanded, setNotesExpanded] = useState(true)
   const [recentExpanded, setRecentExpanded] = useState(true)
@@ -374,15 +374,15 @@ export default function Sidebar() {
   }, [renameModal.filename, navigate, location])
 
   return (
-    <aside className="flex w-60 flex-shrink-0 flex-col border-r border-slate-200/80 bg-white/70 backdrop-blur overflow-y-auto">
+    <aside className="flex w-60 flex-shrink-0 flex-col border-r border-slate-200/80 bg-white/70 backdrop-blur overflow-y-auto dark:border-slate-800 dark:bg-slate-900/70 dark:backdrop-blur">
       {/* Dashboard link */}
       <div className="px-2 pt-2">
         <button
           onClick={() => navigate('/')}
           className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors ${
             location.pathname === '/'
-              ? 'bg-slate-100 font-medium text-slate-900'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
+              ? 'bg-slate-100 font-medium text-slate-900 dark:bg-slate-800 dark:text-slate-100'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
           }`}
         >
           <LayoutDashboard size={15} />
@@ -402,7 +402,7 @@ export default function Sidebar() {
           </button>
           <button
             onClick={() => setShowBoardPicker(true)}
-            className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800/60 dark:hover:text-slate-300"
             title="新建看板"
           >
             <Plus size={12} />
@@ -418,18 +418,18 @@ export default function Sidebar() {
                 key={board.id}
                 className={`group flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm cursor-pointer transition-colors ${
                   location.pathname === `/board/${board.id}`
-                    ? 'bg-amber-50 text-amber-800'
-                    : 'text-slate-600 hover:bg-slate-50'
+                    ? 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300'
+                    : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60'
                 }`}
                 onClick={() => navigate(`/board/${board.id}`)}
               >
                 <div className="flex items-center gap-2 truncate">
-                  <FolderOpen size={14} className="flex-shrink-0 text-amber-500" />
+                  <FolderOpen size={14} className="flex-shrink-0 text-amber-500 dark:text-amber-400" />
                   <span className="truncate">{board.name}</span>
                 </div>
                 <button
                   onClick={(e) => void handleDeleteBoard(board.id, e)}
-                  className="hidden h-5 w-5 flex-shrink-0 items-center justify-center rounded text-slate-400 hover:text-rose-500 group-hover:flex"
+                  className="hidden h-5 w-5 flex-shrink-0 items-center justify-center rounded text-slate-400 hover:text-rose-500 group-hover:flex dark:hover:text-rose-400"
                 >
                   <Trash2 size={12} />
                 </button>
@@ -452,14 +452,14 @@ export default function Sidebar() {
           <div className="flex items-center gap-0.5">
             <button
               onClick={() => void handleOpenExternalFile()}
-              className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800/60 dark:hover:text-slate-300"
               title="打开外部文件"
             >
               <FolderInput size={12} />
             </button>
             <button
               onClick={() => void handleCreateNote()}
-              className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800/60 dark:hover:text-slate-300"
               title="新建笔记"
             >
               <Plus size={12} />
@@ -476,8 +476,8 @@ export default function Sidebar() {
                 key={note.filename}
                 className={`group flex items-center justify-between rounded-lg px-2.5 py-1.5 cursor-pointer transition-colors ${
                   location.pathname === `/editor/${encodeURIComponent(note.filename)}`
-                    ? 'bg-blue-50 text-blue-800'
-                    : 'text-slate-600 hover:bg-slate-50'
+                    ? 'bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300'
+                    : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60'
                 }`}
                 onClick={() => navigate(`/editor/${encodeURIComponent(note.filename)}`)}
               >
@@ -492,21 +492,21 @@ export default function Sidebar() {
                   <button
                     onClick={(e) => void handleOrganizeNote(note.filename, note.title, e)}
                     disabled={organizingNote === note.filename}
-                    className="h-5 w-5 flex items-center justify-center rounded text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 disabled:opacity-50"
+                    className="h-5 w-5 flex items-center justify-center rounded text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 disabled:opacity-50 dark:hover:bg-slate-800/60 dark:hover:text-emerald-400"
                     title="整理为文档"
                   >
                     <Sparkles size={12} className={organizingNote === note.filename ? 'animate-spin' : ''} />
                   </button>
                   <button
                     onClick={(e) => handleRenameNote(note.filename, e)}
-                    className="h-5 w-5 flex items-center justify-center rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                    className="h-5 w-5 flex items-center justify-center rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800/60 dark:hover:text-blue-400"
                     title="重命名"
                   >
                     <Edit2 size={12} />
                   </button>
                   <button
                     onClick={(e) => void handleDeleteNote(note.filename, e)}
-                    className="h-5 w-5 flex items-center justify-center rounded text-slate-400 hover:text-rose-500 hover:bg-rose-50"
+                    className="h-5 w-5 flex items-center justify-center rounded text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-800/60 dark:hover:text-rose-400"
                     title="删除"
                   >
                     <Trash2 size={12} />
@@ -523,7 +523,7 @@ export default function Sidebar() {
         <div className="flex items-center justify-between px-1">
           <button
             onClick={() => setDocsExpanded(!docsExpanded)}
-            className="flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-emerald-500"
+            className="flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-emerald-500 dark:text-emerald-400"
           >
             {docsExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
             <BookOpen size={11} className="mr-0.5" />
@@ -531,13 +531,13 @@ export default function Sidebar() {
           </button>
           <div className="flex items-center gap-0.5">
             {docs.length > 0 && (
-              <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600">
+              <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300">
                 {docs.length}
               </span>
             )}
             <button
               onClick={() => setAddingCategory(true)}
-              className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-emerald-50 hover:text-emerald-600"
+              className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-emerald-50 hover:text-emerald-600 dark:hover:bg-slate-800/60 dark:hover:text-emerald-400"
               title="新建分类"
             >
               <Plus size={12} />
@@ -558,17 +558,17 @@ export default function Sidebar() {
                   }}
                   autoFocus
                   placeholder="分类名称"
-                  className="flex-1 min-w-0 rounded border border-emerald-200 px-2 py-0.5 text-xs outline-none focus:border-emerald-400"
+                  className="flex-1 min-w-0 rounded border border-emerald-200 px-2 py-0.5 text-xs outline-none focus:border-emerald-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400"
                 />
-                <button onClick={() => void handleCreateCategory()} className="text-emerald-500 hover:text-emerald-600"><Plus size={14} /></button>
-                <button onClick={() => { setAddingCategory(false); setNewCategoryName('') }} className="text-slate-400 hover:text-slate-600"><X size={14} /></button>
+                <button onClick={() => void handleCreateCategory()} className="text-emerald-500 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"><Plus size={14} /></button>
+                <button onClick={() => { setAddingCategory(false); setNewCategoryName('') }} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"><X size={14} /></button>
               </div>
             )}
 
             {docs.length === 0 && docCategories.length === 0 ? (
               <div className="px-2 py-2 text-xs text-slate-400">
                 暂无归档文档
-                <span className="block mt-0.5 text-[10px] text-slate-300">在笔记上点击 ✨ 整理到文档库</span>
+                <span className="block mt-0.5 text-[10px] text-slate-300 dark:text-slate-600">在笔记上点击 ✨ 整理到文档库</span>
               </div>
             ) : (
               <DocTree
@@ -585,13 +585,13 @@ export default function Sidebar() {
 
       {/* Organize category picker modal */}
       {organizePickerFor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20" onClick={() => setOrganizePickerFor(null)}>
-          <div className="w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-3 text-sm font-medium text-slate-700">整理到哪个分类？</div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 dark:bg-black/60" onClick={() => setOrganizePickerFor(null)}>
+          <div className="w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-800 dark:shadow-2xl dark:shadow-black/50" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 text-sm font-medium text-slate-700 dark:text-slate-100">整理到哪个分类？</div>
             <div className="space-y-1">
               <button
                 onClick={() => void doOrganize(organizePickerFor.filename, organizePickerFor.title)}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 transition-colors dark:text-slate-300 dark:hover:bg-slate-700/50"
               >
                 <BookOpen size={14} className="text-slate-400" />
                 根目录（不分类）
@@ -600,7 +600,7 @@ export default function Sidebar() {
                 <button
                   key={cat}
                   onClick={() => void doOrganize(organizePickerFor.filename, organizePickerFor.title, cat)}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-emerald-50 transition-colors"
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-emerald-50 transition-colors dark:text-slate-300 dark:hover:bg-slate-700/50"
                 >
                   <Folder size={14} className="text-emerald-400" />
                   {cat}
@@ -609,7 +609,7 @@ export default function Sidebar() {
             </div>
             <button
               onClick={() => setOrganizePickerFor(null)}
-              className="mt-3 w-full rounded-lg border border-slate-200 py-1.5 text-xs text-slate-500 hover:bg-slate-50"
+              className="mt-3 w-full rounded-lg border border-slate-200 py-1.5 text-xs text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-700/50"
             >
               取消
             </button>
@@ -634,7 +634,7 @@ export default function Sidebar() {
               {recentFiles.slice(0, 8).map((file) => (
                 <div
                   key={file.path}
-                  className="group flex items-center gap-2 rounded-lg px-2.5 py-1.5 cursor-pointer text-slate-600 hover:bg-slate-50 transition-colors"
+                  className="group flex items-center gap-2 rounded-lg px-2.5 py-1.5 cursor-pointer text-slate-600 hover:bg-slate-50 transition-colors dark:text-slate-300 dark:hover:bg-slate-800/60"
                   onClick={() => {
                     if (file.isExternal) {
                       void window.electronAPI?.openExternalFile(file.path)
@@ -644,10 +644,10 @@ export default function Sidebar() {
                   }}
                   title={file.path}
                 >
-                  <Clock size={12} className="flex-shrink-0 text-slate-300" />
+                  <Clock size={12} className="flex-shrink-0 text-slate-300 dark:text-slate-600" />
                   <span className="truncate text-xs">{file.name}</span>
                   {file.isExternal && (
-                    <FolderInput size={10} className="flex-shrink-0 text-slate-300" />
+                    <FolderInput size={10} className="flex-shrink-0 text-slate-300 dark:text-slate-600" />
                   )}
                 </div>
               ))}
@@ -657,9 +657,28 @@ export default function Sidebar() {
       )}
 
       {/* Footer */}
-      <div className="border-t border-slate-200/80 px-3 py-2">
-        <div className="truncate text-[10px] text-slate-400" title={notesDirectory}>
+      <div className="flex items-center justify-between gap-2 border-t border-slate-200/80 px-3 py-2 dark:border-slate-700">
+        <div
+          className="min-w-0 flex-1 truncate text-[10px] text-slate-400 dark:text-slate-500"
+          title={notesDirectory}
+        >
           {notesDirectory}
+        </div>
+        <div className="flex flex-shrink-0 items-center gap-0.5">
+          <button
+            onClick={() => useAppStore.getState().toggleTheme()}
+            className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700/50 dark:hover:text-slate-300"
+            title={isDark ? '切换为浅色主题' : '切换为深色主题'}
+          >
+            {isDark ? <Sun size={13} /> : <Moon size={13} />}
+          </button>
+          <button
+            onClick={() => useAppStore.getState().setSettingsOpen(true)}
+            className="flex h-6 w-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700/50 dark:hover:text-slate-300"
+            title="设置"
+          >
+            <Settings size={13} />
+          </button>
         </div>
       </div>
 

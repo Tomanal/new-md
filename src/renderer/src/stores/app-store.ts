@@ -1,5 +1,12 @@
 import { create } from 'zustand'
 import type { NoteInfo, BoardInfo } from '../types/board'
+import {
+  type ThemeMode,
+  getStoredMode,
+  resolveIsDark,
+  applyThemeClass,
+  setThemeMode as persistThemeMode,
+} from '../utils/theme'
 
 interface AppState {
   sidebarOpen: boolean
@@ -8,6 +15,17 @@ interface AppState {
   activeFile: string | null
   notesDirectory: string
   boardsDirectory: string
+
+  // Theme
+  themeMode: ThemeMode
+  isDark: boolean
+  setThemeMode: (mode: ThemeMode) => void
+  toggleTheme: () => void
+  syncSystemTheme: () => void
+
+  // Settings panel
+  settingsOpen: boolean
+  setSettingsOpen: (open: boolean) => void
 
   toggleSidebar: () => void
   setSidebarOpen: (open: boolean) => void
@@ -22,13 +40,40 @@ interface AppState {
   initialize: () => Promise<void>
 }
 
-export const useAppStore = create<AppState>((set) => ({
+const initialMode = getStoredMode()
+
+export const useAppStore = create<AppState>((set, get) => ({
   sidebarOpen: true,
   boards: [],
   notes: [],
   activeFile: null,
   notesDirectory: '',
   boardsDirectory: '',
+
+  themeMode: initialMode,
+  isDark: resolveIsDark(initialMode),
+  setThemeMode: (mode) => {
+    const isDark = persistThemeMode(mode)
+    set({ themeMode: mode, isDark })
+  },
+  toggleTheme: () => {
+    // Quick light<->dark switch (collapses "system" to an explicit choice).
+    const next: ThemeMode = get().isDark ? 'light' : 'dark'
+    const isDark = persistThemeMode(next)
+    set({ themeMode: next, isDark })
+  },
+  syncSystemTheme: () => {
+    // Called by a matchMedia listener while in "system" mode: re-resolve AND
+    // re-apply the html.dark class so a live OS theme switch actually repaints.
+    if (get().themeMode === 'system') {
+      const isDark = resolveIsDark('system')
+      applyThemeClass(isDark)
+      set({ isDark })
+    }
+  },
+
+  settingsOpen: false,
+  setSettingsOpen: (open) => set({ settingsOpen: open }),
 
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
   setSidebarOpen: (open) => set({ sidebarOpen: open }),

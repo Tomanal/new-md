@@ -17,6 +17,12 @@ const electronAPI = {
       ipcRenderer.removeListener('theme-changed', handler)
     }
   },
+  setNativeTheme: (isDark: boolean) => ipcRenderer.send('theme:setNative', isDark),
+
+  // Data backup / restore
+  getBackupStats: () => ipcRenderer.invoke('backup:stats'),
+  exportBackup: () => ipcRenderer.invoke('backup:export'),
+  importBackup: () => ipcRenderer.invoke('backup:import'),
 
   // Note APIs
   createNote: () => ipcRenderer.invoke('note:create'),

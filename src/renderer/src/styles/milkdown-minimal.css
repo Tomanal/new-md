@@ -559,3 +559,247 @@
   font-size: 12px;
   color: #9ca3af;
 }
+
+/* ===================================
+   深色主题 (html.dark) —— NewMD 深色主题设计规范 v1.0 §5
+   仅追加 html.dark 覆盖规则，字面 hex/rgba 值，不改动上方任何浅色声明。
+   选择器前缀照抄浅色规则，!important 用法与对应浅色声明保持一致。
+   =================================== */
+
+/* === Container：书写面，与 appBg 同级 === */
+html.dark .milkdown-container,
+html.dark .milkdown-container .milkdown {
+  background: #020617;
+}
+
+/* === ProseMirror 正文 === */
+html.dark .milkdown-container .milkdown .ProseMirror {
+  color: #cbd5e1;
+}
+
+/* === 标题 === */
+html.dark .milkdown-container .milkdown .ProseMirror h1 {
+  color: #f1f5f9;
+  border-bottom: 2px solid #1e293b;
+}
+
+html.dark .milkdown-container .milkdown .ProseMirror h2 {
+  color: #f1f5f9;
+}
+
+html.dark .milkdown-container .milkdown .ProseMirror h3 {
+  color: #f1f5f9;
+}
+
+html.dark .milkdown-container .milkdown .ProseMirror h4,
+html.dark .milkdown-container .milkdown .ProseMirror h5,
+html.dark .milkdown-container .milkdown .ProseMirror h6 {
+  color: #e2e8f0;
+}
+
+/* === strong / del / s === */
+html.dark .milkdown-container .milkdown .ProseMirror strong {
+  color: #f1f5f9;
+}
+
+html.dark .milkdown-container .milkdown .ProseMirror del,
+html.dark .milkdown-container .milkdown .ProseMirror s {
+  color: #94a3b8;
+}
+
+/* === 行内代码：真实浅色是 rose-600(#e11d48)，深色须亮到 rose-400 才达 4.5:1 === */
+html.dark .milkdown-container .milkdown .ProseMirror code {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  color: #fb7185;
+}
+
+/* === 围栏代码块（原生 pre，非 Crepe 增强块） === */
+html.dark .milkdown-container .milkdown .ProseMirror pre {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+}
+
+html.dark .milkdown-container .milkdown .ProseMirror pre code {
+  color: #cbd5e1;
+}
+
+/* === Crepe 代码块外壳 === */
+html.dark .milkdown .milkdown-code-block {
+  background: #0f172a !important;
+  border-color: #1e293b;
+}
+
+/* 工具栏：语言(左) + 按钮(右) */
+html.dark .milkdown .milkdown-code-block .tools {
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+/* === 语言选择按钮 === */
+html.dark .milkdown .milkdown-code-block .tools .language-button {
+  background: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .milkdown .milkdown-code-block .tools .language-button:hover {
+  background: #475569 !important;
+}
+
+/* === 复制/预览按钮组 === */
+html.dark .milkdown .milkdown-code-block .tools .tools-button-group button {
+  color: #94a3b8 !important;
+}
+
+html.dark .milkdown .milkdown-code-block .tools .tools-button-group button:hover {
+  background: #334155 !important;
+}
+
+/* === 语言选择下拉面板 — 悬浮菜单（elevated 层级） === */
+html.dark .milkdown .milkdown-code-block .list-wrapper {
+  background: #1e293b !important;
+  border-color: #334155;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 搜索输入框 */
+html.dark .milkdown .milkdown-code-block .search-box {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+/* focus 态：边框沿用同一 indigo(#6366f1，浅色规则未加 html.dark 前缀，全局生效不用重写)，
+   仅需补深色背景(避免浅色规则里的 background:#ffffff 泄漏)与更高不透明度的 box-shadow */
+html.dark .milkdown .milkdown-code-block .search-box:has(input:focus) {
+  background: #1e293b !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+}
+
+html.dark .milkdown .milkdown-code-block .search-box .search-input {
+  color: #e2e8f0 !important;
+}
+
+html.dark .milkdown .milkdown-code-block .search-box .search-input::placeholder {
+  color: #64748b;
+}
+
+html.dark .milkdown .milkdown-code-block .search-box input {
+  color: #e2e8f0 !important;
+}
+
+/* 语言列表 */
+html.dark .milkdown .milkdown-code-block .language-list-item {
+  color: #cbd5e1;
+}
+
+html.dark .milkdown .milkdown-code-block .language-list-item:hover {
+  background: rgba(51, 65, 85, 0.6) !important;
+}
+
+html.dark .milkdown .milkdown-code-block .language-list-item.no-result {
+  color: #64748b;
+}
+
+/* === CodeMirror 编辑器区域 === */
+html.dark .milkdown .milkdown-code-block .cm-editor {
+  background: #0f172a !important;
+}
+
+html.dark .milkdown .milkdown-code-block .cm-editor .cm-content {
+  caret-color: #818cf8;
+}
+
+/* 行号栏 */
+html.dark .milkdown .milkdown-code-block .cm-gutters {
+  background: #0f172a !important;
+  border-right: 1px solid #1e293b !important;
+}
+
+html.dark .milkdown .milkdown-code-block .cm-lineNumbers .cm-gutterElement {
+  color: #475569 !important;
+}
+
+/* 活跃行高亮：深色下略提高不透明度才可见 */
+html.dark .milkdown .milkdown-code-block .cm-activeLine {
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+html.dark .milkdown .milkdown-code-block .cm-activeLineGutter {
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+/* 选中区域 */
+html.dark .milkdown .milkdown-code-block .cm-selectionBackground {
+  background: rgba(99, 102, 241, 0.25) !important;
+}
+
+/* 代码块选中状态外框 */
+html.dark .milkdown .milkdown-code-block.selected {
+  outline: 2px solid rgba(129, 140, 248, 0.5) !important;
+}
+
+/* === 引用块：真实语义是 indigo 信息卡片，深色下保留 indigo 身份，不换成 rose/中性灰 === */
+html.dark .milkdown-container .milkdown .ProseMirror blockquote {
+  border-left: 4px solid #818cf8;
+  background: rgba(99, 102, 241, 0.08);
+  color: #cbd5e1;
+}
+
+/* === 链接：真实色 indigo-500，不是 blue === */
+html.dark .milkdown-container .milkdown .ProseMirror a {
+  color: #818cf8;
+}
+
+/* === 分隔线 === */
+html.dark .milkdown-container .milkdown .ProseMirror hr {
+  border-top: 2px solid #1e293b;
+}
+
+/* === 表格 === */
+html.dark .milkdown-container .milkdown .ProseMirror th,
+html.dark .milkdown-container .milkdown .ProseMirror td {
+  border: 1px solid #334155;
+}
+
+html.dark .milkdown-container .milkdown .ProseMirror th {
+  background: #1e293b;
+}
+
+/* === 编辑器内滚动条：选择器带 .milkdown-container 前缀，优先级高于 index.css 全局
+   CSS 变量驱动的 ::-webkit-scrollbar-thumb，两者不会自动同步，必须在本文件单独覆盖 === */
+html.dark .milkdown-container::-webkit-scrollbar-thumb,
+html.dark .milkdown-container .milkdown::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+html.dark .milkdown-container::-webkit-scrollbar-thumb:hover,
+html.dark .milkdown-container .milkdown::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* === 右键菜单（elevated 层级） === */
+html.dark .editor-context-menu {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .editor-context-menu-item {
+  color: #cbd5e1;
+}
+
+html.dark .editor-context-menu-item:hover {
+  background: rgba(51, 65, 85, 0.6);
+}
+
+html.dark .editor-context-menu-item.disabled {
+  color: #475569;
+}
+
+html.dark .editor-context-menu-separator {
+  background: #334155;
+}
+
+html.dark .editor-context-menu-shortcut {
+  color: #64748b;
+}

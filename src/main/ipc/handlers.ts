@@ -2,6 +2,7 @@ import { ipcMain, BrowserWindow, shell } from 'electron'
 import { registerNoteHandlers } from './note-handlers.js'
 import { registerBoardHandlers } from './board-handlers.js'
 import { registerDocHandlers } from './doc-handlers.js'
+import { registerBackupHandlers } from './backup-handlers.js'
 import { netFetch } from '../services/board-service.js'
 
 export function registerIpcHandlers() {
@@ -87,6 +88,9 @@ export function registerIpcHandlers() {
 
   // 注册文档相关的 IPC 处理器
   registerDocHandlers()
+
+  // 注册数据备份/恢复相关的 IPC 处理器
+  registerBackupHandlers()
 
   if (process.env.NODE_ENV === 'development') {
     console.log('IPC handlers registered')

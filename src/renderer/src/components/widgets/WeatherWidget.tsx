@@ -114,12 +114,12 @@ export default function WeatherWidget({ config, onConfigChange, onRemove, locked
       <WidgetCard title="天气" onRemove={onRemove} locked={locked}>
         <div className="flex h-full flex-col items-center justify-center gap-3 py-4">
           <div className="relative">
-            <div className="absolute -inset-3 rounded-full bg-amber-100/60 blur-md" />
+            <div className="absolute -inset-3 rounded-full bg-amber-100/60 blur-md dark:bg-amber-500/20" />
             <Sun size={40} className="relative text-amber-400" strokeWidth={1.5} />
           </div>
           <div className="text-center">
-            <p className="text-sm font-medium text-slate-600">设置天气城市</p>
-            <p className="mt-0.5 text-xs text-slate-400">支持中文（上海）或英文（Shanghai）</p>
+            <p className="text-sm font-medium text-slate-600 dark:text-slate-300">设置天气城市</p>
+            <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-400">支持中文（上海）或英文（Shanghai）</p>
           </div>
           <div className="flex w-full max-w-[240px] gap-2">
             <input
@@ -127,17 +127,17 @@ export default function WeatherWidget({ config, onConfigChange, onRemove, locked
               onChange={(e) => setCityInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && fetchWeather(cityInput)}
               placeholder="例如：上海"
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm outline-none transition-all focus:border-amber-400 focus:bg-white focus:shadow-sm"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm outline-none transition-all focus:border-amber-400 focus:bg-white focus:shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-500 dark:focus:ring-2 dark:focus:ring-amber-500/25"
             />
             <button
               onClick={() => fetchWeather(cityInput)}
               disabled={loading}
-              className="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md disabled:opacity-50"
+              className="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md disabled:opacity-50 dark:text-slate-950"
             >
               {loading ? <Loader2 size={14} className="animate-spin" /> : '查询'}
             </button>
           </div>
-          {error && <p className="text-xs text-rose-500">{error}</p>}
+          {error && <p className="text-xs text-rose-500 dark:text-rose-400">{error}</p>}
         </div>
       </WidgetCard>
     )
@@ -223,9 +223,9 @@ export default function WeatherWidget({ config, onConfigChange, onRemove, locked
 
         {/* 设置浮层 */}
         {showSettings && (
-          <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/50 backdrop-blur-sm" onClick={() => setShowSettings(false)}>
-            <div className="mx-4 w-full max-w-[260px] rounded-2xl bg-white p-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-              <p className="mb-2 text-sm font-medium text-slate-700">更换城市</p>
+          <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/50 backdrop-blur-sm dark:bg-black/60" onClick={() => setShowSettings(false)}>
+            <div className="mx-4 w-full max-w-[260px] rounded-2xl bg-white p-4 shadow-2xl dark:bg-slate-800 dark:shadow-2xl dark:shadow-black/50" onClick={(e) => e.stopPropagation()}>
+              <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">更换城市</p>
               <div className="flex gap-2">
                 <input
                   value={cityInput}
@@ -233,17 +233,17 @@ export default function WeatherWidget({ config, onConfigChange, onRemove, locked
                   onKeyDown={(e) => e.key === 'Enter' && fetchWeather(cityInput)}
                   placeholder="例如：上海"
                   autoFocus
-                  className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 outline-none transition-all focus:border-amber-400 focus:bg-white"
+                  className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 outline-none transition-all focus:border-amber-400 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-500 dark:focus:ring-2 dark:focus:ring-amber-500/25"
                 />
                 <button
                   onClick={() => fetchWeather(cityInput)}
                   disabled={loading}
-                  className="rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+                  className="rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 dark:text-slate-950"
                 >
                   {loading ? <Loader2 size={14} className="animate-spin" /> : '确定'}
                 </button>
               </div>
-              {error && <p className="mt-2 text-xs text-rose-500">{error}</p>}
+              {error && <p className="mt-2 text-xs text-rose-500 dark:text-rose-400">{error}</p>}
             </div>
           </div>
         )}

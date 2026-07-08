@@ -83,27 +83,27 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="h-full overflow-auto bg-gradient-to-br from-slate-50 to-slate-100/50 px-6 py-6">
+    <div className="h-full overflow-auto bg-gradient-to-br from-slate-50 to-slate-100/50 px-6 py-6 dark:from-slate-950 dark:to-slate-900/50">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">工作台</h1>
-        <p className="mt-1 text-sm text-slate-600">管理你的看板、文档和日常事项</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">工作台</h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">管理你的看板、文档和日常事项</p>
       </div>
 
       {/* Quick actions: boards & documents */}
       <div className="mb-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Boards Card */}
-        <div className="group rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition-all hover:shadow-md">
+        <div className="group rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/30 dark:hover:border-slate-700">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="rounded-lg bg-amber-100 p-2">
-                <FolderOpen size={18} className="text-amber-600" />
+              <div className="rounded-lg bg-amber-100 p-2 dark:bg-amber-500/20">
+                <FolderOpen size={18} className="text-amber-600 dark:text-amber-300" />
               </div>
-              <h3 className="font-semibold text-slate-800">看板</h3>
+              <h3 className="font-semibold text-slate-800 dark:text-slate-100">看板</h3>
             </div>
             <button
               onClick={() => void handleCreateBoard()}
-              className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-all hover:bg-amber-600 hover:shadow active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-all hover:bg-amber-600 hover:shadow active:scale-95 dark:text-slate-950"
             >
               <Plus size={14} /> 新建
             </button>
@@ -111,10 +111,10 @@ export default function Dashboard() {
 
           {boards.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10">
-              <div className="mb-2 rounded-full bg-slate-100 p-3">
-                <FolderOpen size={24} className="text-slate-400" />
+              <div className="mb-2 rounded-full bg-slate-100 p-3 dark:bg-slate-800">
+                <FolderOpen size={24} className="text-slate-400 dark:text-slate-600" />
               </div>
-              <p className="text-sm font-medium text-slate-500">还没有看板</p>
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">还没有看板</p>
               <p className="mt-1 text-xs text-slate-400">创建一个开始组织你的工作</p>
             </div>
           ) : (
@@ -123,16 +123,16 @@ export default function Dashboard() {
                 <button
                   key={board.id}
                   onClick={() => navigate(`/board/${board.id}`)}
-                  className="group/item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-all hover:bg-amber-50/50"
+                  className="group/item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-all hover:bg-amber-50/50 dark:hover:bg-slate-800/60"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="rounded-md bg-amber-100 p-1.5">
-                      <FolderOpen size={14} className="text-amber-600" />
+                    <div className="rounded-md bg-amber-100 p-1.5 dark:bg-amber-500/20">
+                      <FolderOpen size={14} className="text-amber-600 dark:text-amber-300" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-slate-700">{board.name}</p>
+                      <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{board.name}</p>
                       {board.description && (
-                        <p className="text-xs text-slate-500">{board.description}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{board.description}</p>
                       )}
                     </div>
                   </div>
@@ -140,7 +140,7 @@ export default function Dashboard() {
                 </button>
               ))}
               {boards.length > 5 && (
-                <button className="w-full py-2 text-center text-xs text-slate-500 hover:text-slate-700">
+                <button className="w-full py-2 text-center text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300">
                   查看全部 {boards.length} 个看板 →
                 </button>
               )}
@@ -149,17 +149,17 @@ export default function Dashboard() {
         </div>
 
         {/* Documents Card */}
-        <div className="group rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition-all hover:shadow-md">
+        <div className="group rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/30 dark:hover:border-slate-700">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="rounded-lg bg-blue-100 p-2">
-                <FileText size={18} className="text-blue-600" />
+              <div className="rounded-lg bg-blue-100 p-2 dark:bg-blue-500/20">
+                <FileText size={18} className="text-blue-600 dark:text-blue-300" />
               </div>
-              <h3 className="font-semibold text-slate-800">最近文档</h3>
+              <h3 className="font-semibold text-slate-800 dark:text-slate-100">最近文档</h3>
             </div>
             <button
               onClick={() => void handleCreateNote()}
-              className="flex items-center gap-1.5 rounded-lg bg-blue-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-all hover:bg-blue-600 hover:shadow active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg bg-blue-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-all hover:bg-blue-600 hover:shadow active:scale-95 dark:text-slate-950"
             >
               <Plus size={14} /> 新建
             </button>
@@ -167,10 +167,10 @@ export default function Dashboard() {
 
           {notes.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10">
-              <div className="mb-2 rounded-full bg-slate-100 p-3">
-                <FileText size={24} className="text-slate-400" />
+              <div className="mb-2 rounded-full bg-slate-100 p-3 dark:bg-slate-800">
+                <FileText size={24} className="text-slate-400 dark:text-slate-600" />
               </div>
-              <p className="text-sm font-medium text-slate-500">还没有文档</p>
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">还没有文档</p>
               <p className="mt-1 text-xs text-slate-400">创建一个 Markdown 文档开始写作</p>
             </div>
           ) : (
@@ -179,15 +179,15 @@ export default function Dashboard() {
                 <button
                   key={note.filename}
                   onClick={() => navigate(`/editor/${encodeURIComponent(note.filename)}`)}
-                  className="group/item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-all hover:bg-blue-50/50"
+                  className="group/item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-all hover:bg-blue-50/50 dark:hover:bg-slate-800/60"
                 >
                   <div className="flex flex-1 items-center gap-3 overflow-hidden">
-                    <div className="rounded-md bg-blue-100 p-1.5">
-                      <FileText size={14} className="text-blue-600" />
+                    <div className="rounded-md bg-blue-100 p-1.5 dark:bg-blue-500/20">
+                      <FileText size={14} className="text-blue-600 dark:text-blue-300" />
                     </div>
                     <div className="flex-1 overflow-hidden">
-                      <p className="truncate text-sm font-medium text-slate-700">{note.title}</p>
-                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <p className="truncate text-sm font-medium text-slate-700 dark:text-slate-300">{note.title}</p>
+                      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                         <div className="flex items-center gap-1">
                           <Clock size={10} />
                           <span>{formatDateTime(note.updatedAt)}</span>
@@ -204,7 +204,7 @@ export default function Dashboard() {
                 </button>
               ))}
               {notes.length > 5 && (
-                <button className="w-full py-2 text-center text-xs text-slate-500 hover:text-slate-700">
+                <button className="w-full py-2 text-center text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300">
                   查看全部 {notes.length} 个文档 →
                 </button>
               )}
@@ -216,12 +216,12 @@ export default function Dashboard() {
       {/* Widget controls */}
       {availableWidgets.length > 0 && (
         <div className="mb-5 flex flex-wrap gap-2">
-          <span className="text-xs font-medium text-slate-500">添加组件：</span>
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">添加组件：</span>
           {availableWidgets.map((w) => (
             <button
               key={w.type}
               onClick={() => addWidget(w.type)}
-              className="flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white/50 px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-700"
+              className="flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-white/50 px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
             >
               <Plus size={12} /> {w.title}
             </button>

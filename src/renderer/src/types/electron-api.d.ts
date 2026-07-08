@@ -5,7 +5,31 @@ export interface NoteInfo {
   size: number
 }
 
-export type WidgetType = 'tasks' | 'calendar' | 'reminders' | 'memo' | 'recent-files' | 'todos' | 'weather' | 'custom-view' | 'rss-feed'
+export type WidgetType = 'tasks' | 'calendar' | 'reminders' | 'memo' | 'recent-files' | 'todos' | 'weather' | 'custom-view' | 'rss-feed' | 'countdown'
+
+export interface BackupStats {
+  boards: number
+  notes: number
+  docs: number
+  totalBytes: number
+  lastBackupAt: string | null
+}
+
+export interface BackupResult {
+  ok: boolean
+  canceled?: boolean
+  path?: string
+  bytes?: number
+  error?: string
+}
+
+export interface RestoreResult {
+  ok: boolean
+  canceled?: boolean
+  restored?: { boards: number; notes: number; docs: number }
+  safetyBackupPath?: string
+  error?: string
+}
 
 export interface WidgetConfig {
   id: string
@@ -72,6 +96,13 @@ export interface ElectronAPI {
   setAlwaysOnTop: (alwaysOnTop: boolean) => Promise<boolean>
 
   onThemeChanged: (callback: (isDark: boolean) => void) => () => void
+  /** Persist the chosen theme so the next cold start paints the right window bg. */
+  setNativeTheme: (isDark: boolean) => void
+
+  // Data backup / restore
+  getBackupStats: () => Promise<BackupStats>
+  exportBackup: () => Promise<BackupResult>
+  importBackup: () => Promise<RestoreResult>
 
   // Notes
   createNote: () => Promise<string>

@@ -5,15 +5,29 @@
 :root {
   --font-ui: 'IBM Plex Sans', 'Source Han Sans SC', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif;
   --font-code: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  /* App surface tokens — consumed by body + any raw-CSS surfaces */
+  --app-bg: #fafafa;
+  --app-fg: #0f172a;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}
+
+html.dark {
+  --app-bg: #020617;   /* slate-950 — 与 AppLayout 画布一致 */
+  --app-fg: #e2e8f0;   /* slate-200 */
+  --scrollbar-thumb: #334155;        /* slate-700 */
+  --scrollbar-thumb-hover: #475569;  /* slate-600 */
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   font-family: var(--font-ui);
-  color: #0f172a;
-  background: #fafafa;
+  color: var(--app-fg);
+  background: var(--app-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 code {
@@ -39,12 +53,12 @@ code {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--scrollbar-thumb);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Animations */

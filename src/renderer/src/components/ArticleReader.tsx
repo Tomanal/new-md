@@ -133,52 +133,52 @@ export default function ArticleReader({ article, onClose }: Props) {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm dark:bg-black/60" onClick={onClose}>
       <div
-        className="relative flex h-[90vh] w-[900px] max-w-[95vw] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="relative flex h-[90vh] w-[900px] max-w-[95vw] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:border dark:border-slate-700 dark:bg-slate-800 dark:shadow-2xl dark:shadow-black/50 dark:ring-1 dark:ring-white/5"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-2.5">
+        <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-2.5 dark:border-slate-700">
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-sm font-semibold text-slate-800">{article.title}</h2>
+            <h2 className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{article.title}</h2>
             <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
               {article.source && (
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-500">{article.source}</span>
+                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-500 dark:bg-slate-700/50 dark:text-slate-400">{article.source}</span>
               )}
               {article.pubDate && <span>{formatTime(article.pubDate)}</span>}
             </div>
           </div>
           <button
             onClick={onClose}
-            className="flex-shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="flex-shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700/50 dark:hover:text-slate-300"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Toolbar */}
-        <div className="flex items-center gap-1.5 border-b border-slate-50 px-4 py-1.5">
+        <div className="flex items-center gap-1.5 border-b border-slate-50 px-4 py-1.5 dark:border-slate-700/60">
           {/* Navigation */}
-          <button onClick={goBack} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600" title="后退">
+          <button onClick={goBack} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700/50 dark:hover:text-slate-300" title="后退">
             <ArrowLeft size={14} />
           </button>
-          <button onClick={goForward} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600" title="前进">
+          <button onClick={goForward} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700/50 dark:hover:text-slate-300" title="前进">
             <ArrowRight size={14} />
           </button>
-          <button onClick={reload} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600" title="刷新">
+          <button onClick={reload} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700/50 dark:hover:text-slate-300" title="刷新">
             <RotateCw size={13} />
           </button>
 
           {/* URL bar */}
-          <div className="mx-1.5 min-w-0 flex-1 truncate rounded bg-slate-50 px-2.5 py-1 text-[11px] text-slate-400">
+          <div className="mx-1.5 min-w-0 flex-1 truncate rounded bg-slate-50 px-2.5 py-1 text-[11px] text-slate-400 dark:bg-slate-900/40">
             {currentUrl}
           </div>
 
           {/* Actions */}
           <button
             onClick={handleOpenInBrowser}
-            className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] text-slate-600 transition-colors hover:bg-slate-50"
+            className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700/50"
           >
             <ExternalLink size={12} />
             浏览器
@@ -186,14 +186,14 @@ export default function ArticleReader({ article, onClose }: Props) {
           <button
             onClick={() => void handleArchive()}
             disabled={archiving}
-            className="flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] text-blue-600 transition-colors hover:bg-blue-100 disabled:opacity-40"
+            className="flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] text-blue-600 transition-colors hover:bg-blue-100 disabled:opacity-40 dark:border-blue-500/30 dark:bg-blue-500/20 dark:text-blue-300 dark:hover:bg-blue-500/30"
           >
             {archiving ? (
               <><Loader2 size={12} className="animate-spin" /> 归档中</>
             ) : archiveResult === 'success' ? (
-              <><CheckCircle2 size={12} className="text-emerald-500" /> 已归档</>
+              <><CheckCircle2 size={12} className="text-emerald-500 dark:text-emerald-400" /> 已归档</>
             ) : archiveResult === 'error' ? (
-              <><AlertCircle size={12} className="text-rose-500" /> 失败</>
+              <><AlertCircle size={12} className="text-rose-500 dark:text-rose-400" /> 失败</>
             ) : (
               <><BookmarkPlus size={12} /> 总结归档</>
             )}
@@ -203,18 +203,18 @@ export default function ArticleReader({ article, onClose }: Props) {
         {/* Webview */}
         <div className="relative flex-1">
           {webviewLoading && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80">
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80 dark:bg-slate-900/80">
               <Loader2 size={20} className="animate-spin text-slate-400" />
               <span className="ml-2 text-sm text-slate-400">加载中...</span>
             </div>
           )}
           {webviewError && (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white">
-              <AlertCircle size={28} className="text-slate-300" />
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white dark:bg-slate-900">
+              <AlertCircle size={28} className="text-slate-300 dark:text-slate-600" />
               <span className="text-sm text-slate-400">页面加载失败</span>
               <button
                 onClick={handleOpenInBrowser}
-                className="rounded-lg bg-blue-50 px-4 py-2 text-xs text-blue-600 hover:bg-blue-100"
+                className="rounded-lg bg-blue-50 px-4 py-2 text-xs text-blue-600 hover:bg-blue-100 dark:bg-blue-500/20 dark:text-blue-300 dark:hover:bg-blue-500/30"
               >
                 在浏览器中打开
               </button>

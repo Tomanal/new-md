@@ -128,7 +128,9 @@ export class DocService {
       if (!existsSync(this.settingsPath)) return null
       const raw = await readFile(this.settingsPath, 'utf-8')
       const settings = JSON.parse(raw)
-      if (!settings.llm?.endpoint || !settings.llm?.apiKey) return null
+      // 只要有 endpoint 即视为已配置(部分本地/自建端点无需 apiKey);
+      // 避免用户清空 apiKey 时把已保存的 endpoint/model 在设置页里一并"隐藏"
+      if (!settings.llm?.endpoint) return null
       return settings.llm as LLMConfig
     } catch {
       return null

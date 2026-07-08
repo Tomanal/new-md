@@ -158,7 +158,7 @@ export const Editor: React.FC = () => {
   if (isLoading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <div className="text-sm text-slate-500">加载中...</div>
+        <div className="text-sm text-slate-500 dark:text-slate-400">加载中...</div>
       </div>
     )
   }
@@ -166,23 +166,23 @@ export const Editor: React.FC = () => {
   if (error) {
     return (
       <div className="flex h-full items-center justify-center">
-        <div className="text-sm text-rose-600">{error}</div>
+        <div className="text-sm text-rose-600 dark:text-rose-400">{error}</div>
       </div>
     )
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white">
+    <div className="flex h-full min-h-0 flex-col bg-white dark:bg-slate-950">
       {/* Modern Editor Header */}
-      <div className="flex flex-shrink-0 items-center justify-between border-b border-slate-200/60 bg-gradient-to-r from-white to-slate-50/30 px-5 py-3 backdrop-blur-sm">
+      <div className="flex flex-shrink-0 items-center justify-between border-b border-slate-200/60 bg-gradient-to-r from-white to-slate-50/30 px-5 py-3 backdrop-blur-sm dark:border-slate-800 dark:from-slate-900 dark:to-slate-800/40">
         <div className="flex items-center gap-4">
-          <h2 className="text-base font-semibold text-slate-800 tracking-tight">{displayName}</h2>
+          <h2 className="text-base font-semibold text-slate-800 tracking-tight dark:text-slate-100">{displayName}</h2>
           <SaveStatusIndicator status={saveStatus} lastSaved={lastSavedAt || undefined} />
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => void triggerSave()}
-            className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:bg-blue-50 hover:text-blue-600 active:scale-95"
+            className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:bg-blue-50 hover:text-blue-600 active:scale-95 dark:text-slate-300 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
             title="保存 (Ctrl+S)"
           >
             <Save size={14} />
@@ -190,7 +190,7 @@ export const Editor: React.FC = () => {
           </button>
           <button
             onClick={() => void handleOpenInWindow()}
-            className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:bg-slate-100 hover:text-slate-700 active:scale-95"
+            className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:bg-slate-100 hover:text-slate-700 active:scale-95 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
             title="在独立窗口打开"
           >
             <ExternalLink size={14} />
@@ -208,13 +208,13 @@ export const Editor: React.FC = () => {
       </div>
 
       {/* Modern Editor Footer */}
-      <div className="flex flex-shrink-0 items-center justify-between border-t border-slate-200/60 bg-gradient-to-r from-slate-50/50 to-white px-5 py-2 backdrop-blur-sm">
-        <div className="flex items-center gap-4 text-xs text-slate-500">
+      <div className="flex flex-shrink-0 items-center justify-between border-t border-slate-200/60 bg-gradient-to-r from-slate-50/50 to-white px-5 py-2 backdrop-blur-sm dark:border-slate-800 dark:from-slate-800/40 dark:to-slate-900">
+        <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
           <span className="font-medium">{charCount.toLocaleString()} 字符</span>
-          <span className="text-slate-300">·</span>
+          <span className="text-slate-300 dark:text-slate-600">·</span>
           <span className="font-medium">{wordCount.toLocaleString()} 词</span>
         </div>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-slate-500 dark:text-slate-400">
           {lastSavedAt ? `💾 ${formatTime(lastSavedAt)}` : '未保存'}
         </span>
       </div>

@@ -7,9 +7,9 @@ interface EditorHeaderProps {
 }
 
 const statusConfig = {
-  saved: { text: '已保存', color: 'text-emerald-600', dot: 'bg-emerald-500' },
-  saving: { text: '保存中', color: 'text-amber-600', dot: 'bg-amber-500' },
-  unsaved: { text: '未保存', color: 'text-rose-600', dot: 'bg-rose-500' },
+  saved: { text: '已保存', color: 'text-emerald-600 dark:text-emerald-400', dot: 'bg-emerald-500' },
+  saving: { text: '保存中', color: 'text-amber-600 dark:text-amber-400', dot: 'bg-amber-500' },
+  unsaved: { text: '未保存', color: 'text-rose-600 dark:text-rose-400', dot: 'bg-rose-500' },
 }
 
 export const EditorHeader: React.FC<EditorHeaderProps> = ({

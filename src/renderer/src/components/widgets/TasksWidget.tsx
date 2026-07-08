@@ -13,31 +13,31 @@ const STATUS_CONFIG: Record<TaskStatus, {
 }> = {
   todo: {
     label: '待办',
-    dot: 'bg-slate-400',
-    bg: 'border-slate-200 text-slate-500',
-    activeBg: 'border-slate-400 bg-slate-50 text-slate-700 shadow-sm shadow-slate-200/50',
-    text: 'text-slate-500',
+    dot: 'bg-slate-400 dark:bg-slate-500',
+    bg: 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400',
+    activeBg: 'border-slate-400 bg-slate-50 text-slate-700 shadow-sm shadow-slate-200/50 dark:border-slate-500 dark:bg-slate-500/15 dark:text-slate-400 dark:shadow-none',
+    text: 'text-slate-500 dark:text-slate-400',
   },
   doing: {
     label: '进行中',
-    dot: 'bg-amber-400',
-    bg: 'border-slate-200 text-slate-500',
-    activeBg: 'border-amber-400 bg-amber-50 text-amber-700 shadow-sm shadow-amber-200/50',
-    text: 'text-amber-600',
+    dot: 'bg-amber-400 dark:bg-amber-500',
+    bg: 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400',
+    activeBg: 'border-amber-400 bg-amber-50 text-amber-700 shadow-sm shadow-amber-200/50 dark:border-amber-500 dark:bg-amber-500/15 dark:text-amber-400 dark:shadow-none',
+    text: 'text-amber-600 dark:text-amber-400',
   },
   blocked: {
     label: '阻塞',
-    dot: 'bg-rose-400',
-    bg: 'border-slate-200 text-slate-500',
-    activeBg: 'border-rose-400 bg-rose-50 text-rose-700 shadow-sm shadow-rose-200/50',
-    text: 'text-rose-500',
+    dot: 'bg-rose-400 dark:bg-rose-500',
+    bg: 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400',
+    activeBg: 'border-rose-400 bg-rose-50 text-rose-700 shadow-sm shadow-rose-200/50 dark:border-rose-500 dark:bg-rose-500/15 dark:text-rose-400 dark:shadow-none',
+    text: 'text-rose-500 dark:text-rose-400',
   },
   done: {
     label: '完成',
-    dot: 'bg-emerald-400',
-    bg: 'border-slate-200 text-slate-500',
-    activeBg: 'border-emerald-400 bg-emerald-50 text-emerald-700 shadow-sm shadow-emerald-200/50',
-    text: 'text-emerald-500',
+    dot: 'bg-emerald-400 dark:bg-emerald-500',
+    bg: 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400',
+    activeBg: 'border-emerald-400 bg-emerald-50 text-emerald-700 shadow-sm shadow-emerald-200/50 dark:border-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-400 dark:shadow-none',
+    text: 'text-emerald-500 dark:text-emerald-400',
   },
 }
 
@@ -175,9 +175,9 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
                 )
               ))}
             </div>
-            <span className="text-[10px] text-slate-400">{progress}%</span>
+            <span className="text-[10px] text-slate-400 dark:text-slate-400">{progress}%</span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+          <div className="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
               className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-500 transition-all duration-500"
               style={{ width: `${progress}%` }}
@@ -190,7 +190,7 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
       <div className="mb-3 flex items-center gap-2">
         <button
           onClick={() => { setShowInput(!showInput); setShowSync(false) }}
-          className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-all hover:shadow-md active:scale-95"
+          className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-all hover:shadow-md active:scale-95 dark:text-slate-950"
         >
           <Plus size={13} /> 新任务
         </button>
@@ -198,8 +198,8 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
           onClick={() => { setShowSync(!showSync); setShowInput(false) }}
           className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition-all ${
             showSync
-              ? 'border-indigo-300 bg-indigo-50 text-indigo-600'
-              : 'border-slate-200 bg-white text-slate-500 hover:border-indigo-300 hover:text-indigo-600'
+              ? 'border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-500 dark:bg-indigo-500/15 dark:text-indigo-400'
+              : 'border-slate-200 bg-white text-slate-500 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-indigo-500 dark:hover:text-indigo-400'
           }`}
         >
           <Zap size={12} /> Agent 同步
@@ -208,38 +208,38 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
           <button
             onClick={() => void organizeToDoc()}
             disabled={organizing}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-500 transition-all hover:border-emerald-300 hover:text-emerald-600 hover:shadow-sm disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-500 transition-all hover:border-emerald-300 hover:text-emerald-600 hover:shadow-sm disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
           >
             <FileText size={12} /> {organizing ? '整理中...' : '整理'}
           </button>
         )}
         {syncMsg && (
-          <span className="ml-auto text-[10px] font-medium text-emerald-500">{syncMsg}</span>
+          <span className="ml-auto text-[10px] font-medium text-emerald-500 dark:text-emerald-400">{syncMsg}</span>
         )}
       </div>
 
       {/* 折叠输入区 */}
       {showInput && (
-        <div className="mb-3 space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+        <div className="mb-3 space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-3 dark:border-amber-800/60 dark:bg-amber-500/10">
           <input
             value={taskTitle}
             onChange={(e) => setTaskTitle(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && addTask()}
             placeholder="任务标题..."
             autoFocus
-            className="w-full rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-sm outline-none transition-all focus:border-amber-400 focus:shadow-sm"
+            className="w-full rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-sm outline-none transition-all focus:border-amber-400 focus:shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-500 dark:focus:ring-2 dark:focus:ring-amber-500/25"
           />
           <input
             value={taskDetail}
             onChange={(e) => setTaskDetail(e.target.value)}
             placeholder="任务说明（可选）"
-            className="w-full rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-sm outline-none transition-all focus:border-amber-400 focus:shadow-sm"
+            className="w-full rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-sm outline-none transition-all focus:border-amber-400 focus:shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-500 dark:focus:ring-2 dark:focus:ring-amber-500/25"
           />
           <div className="flex justify-end gap-2">
-            <button onClick={() => setShowInput(false)} className="rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-slate-100">
+            <button onClick={() => setShowInput(false)} className="rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/60">
               取消
             </button>
-            <button onClick={addTask} className="rounded-lg bg-amber-500 px-4 py-1.5 text-xs font-medium text-white hover:bg-amber-600">
+            <button onClick={addTask} className="rounded-lg bg-amber-500 px-4 py-1.5 text-xs font-medium text-white hover:bg-amber-600 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400">
               创建
             </button>
           </div>
@@ -248,8 +248,8 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
 
       {/* Agent 同步粘贴区 */}
       {showSync && (
-        <div className="mb-3 space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-          <div className="flex items-center gap-1.5 text-[11px] text-indigo-500">
+        <div className="mb-3 space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 dark:border-indigo-800/60 dark:bg-indigo-500/10">
+          <div className="flex items-center gap-1.5 text-[11px] text-indigo-500 dark:text-indigo-400">
             <ClipboardPaste size={11} />
             <span>粘贴 Agent JSON 数据</span>
           </div>
@@ -259,13 +259,13 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
             placeholder={`{\n  "source": "claude-agent",\n  "tasks": [\n    { "id": "t1", "title": "任务名", "status": "doing", "detail": "说明" }\n  ]\n}`}
             rows={5}
             autoFocus
-            className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 font-mono text-xs leading-relaxed text-slate-700 outline-none transition-all focus:border-indigo-400 focus:shadow-sm"
+            className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 font-mono text-xs leading-relaxed text-slate-700 outline-none transition-all focus:border-indigo-400 focus:shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-2 dark:focus:ring-indigo-400/20"
           />
           <div className="flex justify-end gap-2">
-            <button onClick={() => { setShowSync(false); setSyncJson('') }} className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-slate-100">
+            <button onClick={() => { setShowSync(false); setSyncJson('') }} className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/60">
               <X size={11} /> 取消
             </button>
-            <button onClick={applyAgentSync} className="flex items-center gap-1 rounded-lg bg-indigo-500 px-4 py-1.5 text-xs font-medium text-white hover:bg-indigo-600">
+            <button onClick={applyAgentSync} className="flex items-center gap-1 rounded-lg bg-indigo-500 px-4 py-1.5 text-xs font-medium text-white hover:bg-indigo-600 dark:bg-indigo-500 dark:text-slate-950 dark:hover:bg-indigo-400">
               <Check size={11} /> 同步
             </button>
           </div>
@@ -277,11 +277,11 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
         {tasks.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-8">
             <div className="relative">
-              <div className="absolute -inset-2 rounded-full bg-amber-100/60 blur-md" />
-              <CircleDot size={36} className="relative text-slate-300" strokeWidth={1.5} />
+              <div className="absolute -inset-2 rounded-full bg-amber-100/60 blur-md dark:bg-amber-500/10" />
+              <CircleDot size={36} className="relative text-slate-300 dark:text-slate-600" strokeWidth={1.5} />
             </div>
-            <p className="mt-3 text-sm text-slate-400">暂无任务</p>
-            <p className="mt-0.5 text-xs text-slate-300">点击「新任务」或「Agent 同步」开始</p>
+            <p className="mt-3 text-sm text-slate-400 dark:text-slate-400">暂无任务</p>
+            <p className="mt-0.5 text-xs text-slate-300 dark:text-slate-500">点击「新任务」或「Agent 同步」开始</p>
           </div>
         ) : (
           tasks.map((task) => (
@@ -289,8 +289,8 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
               key={task.id}
               className={`group relative rounded-xl border p-3 transition-all hover:shadow-sm ${
                 task.status === 'done'
-                  ? 'border-slate-100 bg-slate-50/50 opacity-70'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'border-slate-100 bg-slate-50/50 opacity-70 dark:border-slate-700 dark:bg-slate-800/60'
+                  : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600'
               }`}
             >
               {/* 左侧状态条 */}
@@ -300,28 +300,28 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className={`text-sm font-medium leading-snug ${
-                      task.status === 'done' ? 'text-slate-500 line-through decoration-slate-300' : 'text-slate-800'
+                      task.status === 'done' ? 'text-slate-500 line-through decoration-slate-300 dark:text-slate-400 dark:decoration-slate-600' : 'text-slate-800 dark:text-slate-100'
                     }`}>
                       {task.title}
                     </div>
                     {task.detail && (
-                      <div className="mt-1 text-xs leading-relaxed text-slate-500">{task.detail}</div>
+                      <div className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{task.detail}</div>
                     )}
                   </div>
                   <button
                     onClick={() => removeTask(task.id)}
-                    className="flex-shrink-0 rounded-lg p-1 opacity-0 transition-all hover:bg-rose-50 group-hover:opacity-100"
+                    className="flex-shrink-0 rounded-lg p-1 opacity-0 transition-all hover:bg-rose-50 group-hover:opacity-100 dark:hover:bg-rose-500/10"
                   >
-                    <Trash2 size={12} className="text-slate-300 hover:text-rose-400" />
+                    <Trash2 size={12} className="text-slate-300 hover:text-rose-400 dark:text-slate-600 dark:hover:text-rose-400" />
                   </button>
                 </div>
 
                 <div className="mt-2 flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-[10px] text-slate-400">
+                  <div className="flex items-center gap-1 text-[10px] text-slate-400 dark:text-slate-400">
                     <Clock size={9} />
                     <span>{formatDateTime(task.updatedAt)}</span>
                     {task.source === 'agent' && (
-                      <span className="ml-1 rounded bg-indigo-50 px-1 py-0.5 text-[9px] font-medium text-indigo-500">Agent</span>
+                      <span className="ml-1 rounded bg-indigo-50 px-1 py-0.5 text-[9px] font-medium text-indigo-500 dark:bg-indigo-500/20 dark:text-indigo-300">Agent</span>
                     )}
                   </div>
                   {/* 状态切换：点击当前状态循环，或展开选择 */}
@@ -336,7 +336,7 @@ export default function TasksWidget({ tasks, onTasksChange, onRemove, locked, wi
                     {task.status === 'blocked' ? null : (
                       <button
                         onClick={() => setStatus(task.id, 'blocked')}
-                        className={`rounded-lg border px-1.5 py-0.5 text-[10px] font-medium transition-all ${STATUS_CONFIG.blocked.bg} hover:bg-rose-50`}
+                        className={`rounded-lg border px-1.5 py-0.5 text-[10px] font-medium transition-all ${STATUS_CONFIG.blocked.bg} hover:bg-rose-50 dark:hover:bg-rose-500/10`}
                         title="标记阻塞"
                       >
                         !

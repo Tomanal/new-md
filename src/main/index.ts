@@ -1,4 +1,4 @@
-import { app, BrowserWindow, net, protocol, screen, session } from 'electron'
+import { app, BrowserWindow, ipcMain, nativeTheme, net, protocol, screen, session } from 'electron'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Store from 'electron-store'
@@ -54,6 +54,11 @@ async function createWindow() {
       webviewTag: true
     },
     show: false,
+    // 冷启动即按上次主题着色，避免深色模式下的白色闪屏。
+    // 首次安装(store 无值)时回退到系统主题偏好,与渲染层的 "跟随系统" 默认一致;
+    // 深色底色 = slate-950 (#020617),与 AppLayout 画布及 index.css --app-bg 对齐。
+    backgroundColor:
+      (store.has('isDarkMode') ? store.get('isDarkMode') : nativeTheme.shouldUseDarkColors) ? '#020617' : '#fafafa',
     frame: false, // 使用自定义标题栏，移除系统边框
     transparent: false,
     resizable: true,
@@ -111,9 +116,8 @@ async function createWindow() {
   return mainWindow
 }
 
-// 配置高DPI支持
+// 配置高DPI支持（让 Electron 自动适配 Windows 显示缩放）
 app.commandLine.appendSwitch('high-dpi-support', '1')
-app.commandLine.appendSwitch('force-device-scale-factor', '1')
 
 // 单实例锁定
 const gotTheLock = app.requestSingleInstanceLock()
@@ -174,6 +178,16 @@ app.whenReady().then(async () => {
 
   // 注册IPC处理器
   registerIpcHandlers()
+
+  // 渲染进程切换主题时持久化，供下次冷启动着色；并广播给其它窗口(如独立编辑器窗口)实时同步
+  ipcMain.on('theme:setNative', (event, isDark: boolean) => {
+    store.set('isDarkMode', !!isDark)
+    for (const w of BrowserWindow.getAllWindows()) {
+      if (w.webContents !== event.sender && !w.webContents.isDestroyed()) {
+        w.webContents.send('theme-changed', !!isDark)
+      }
+    }
+  })
 
   // 启动文件监听
   const baseDir = getBaseDir()

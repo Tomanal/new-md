@@ -57,17 +57,17 @@ export default function CalendarWidget({ events, onEventsChange, onRemove, locke
     <WidgetCard title="日历" subtitle="按日期管理事项" onRemove={onRemove} locked={locked}>
       {/* Month navigation */}
       <div className="mb-2 flex items-center justify-between">
-        <button onClick={() => navigateMonth(-1)} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+        <button onClick={() => navigateMonth(-1)} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300">
           <ChevronLeft size={14} />
         </button>
-        <span className="text-sm font-medium text-slate-700">{viewYear} 年 {viewMonth} 月</span>
-        <button onClick={() => navigateMonth(1)} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+        <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{viewYear} 年 {viewMonth} 月</span>
+        <button onClick={() => navigateMonth(1)} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300">
           <ChevronRight size={14} />
         </button>
       </div>
 
       {/* Weekday headers */}
-      <div className="grid grid-cols-7 text-center text-[10px] font-medium text-slate-400">
+      <div className="grid grid-cols-7 text-center text-[10px] font-medium text-slate-400 dark:text-slate-400">
         {['日', '一', '二', '三', '四', '五', '六'].map((d) => (
           <div key={d} className="py-1">{d}</div>
         ))}
@@ -84,15 +84,15 @@ export default function CalendarWidget({ events, onEventsChange, onRemove, locke
               !cell
                 ? ''
                 : cell.dateKey === selectedDate
-                  ? 'bg-amber-500 font-semibold text-white shadow-sm'
+                  ? 'bg-amber-500 font-semibold text-white shadow-sm dark:bg-amber-500 dark:text-slate-950 dark:font-semibold dark:shadow-none'
                   : cell.dateKey === todayKey
-                    ? 'bg-amber-50 font-medium text-amber-600'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-amber-50 font-medium text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 dark:font-medium'
+                    : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/60'
             }`}
           >
             {cell?.day}
             {cell && eventDateSet.has(cell.dateKey) && cell.dateKey !== selectedDate && (
-              <span className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-amber-400" />
+              <span className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-amber-400 dark:bg-amber-500" />
             )}
           </button>
         ))}
@@ -105,9 +105,9 @@ export default function CalendarWidget({ events, onEventsChange, onRemove, locke
           onChange={(e) => setEventTitle(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && addEvent()}
           placeholder={`${selectedDate.slice(5)} 添加事项`}
-          className="flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm outline-none transition-colors focus:border-amber-400"
+          className="flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm outline-none transition-colors focus:border-amber-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-amber-500 dark:focus:ring-2 dark:focus:ring-amber-500/25"
         />
-        <button onClick={addEvent} className="rounded-lg bg-amber-500 px-2.5 py-1.5 text-sm font-medium text-white hover:bg-amber-600">
+        <button onClick={addEvent} className="rounded-lg bg-amber-500 px-2.5 py-1.5 text-sm font-medium text-white hover:bg-amber-600 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400">
           添加
         </button>
       </div>
@@ -115,17 +115,17 @@ export default function CalendarWidget({ events, onEventsChange, onRemove, locke
       {/* Events for selected date */}
       <div className="mt-2 space-y-0.5">
         {selectedDateEvents.length === 0 && (
-          <div className="py-1.5 text-center text-[11px] text-slate-400">该日期暂无事项</div>
+          <div className="py-1.5 text-center text-[11px] text-slate-400 dark:text-slate-400">该日期暂无事项</div>
         )}
         {selectedDateEvents.map((item) => (
-          <div key={item.id} className="group flex items-center gap-2 rounded-lg px-2 py-1 transition-colors hover:bg-slate-50">
-            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber-400" />
-            <span className="flex-1 text-sm text-slate-700">{item.title}</span>
+          <div key={item.id} className="group flex items-center gap-2 rounded-lg px-2 py-1 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60">
+            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber-400 dark:bg-amber-500" />
+            <span className="flex-1 text-sm text-slate-700 dark:text-slate-300">{item.title}</span>
             <button
               onClick={() => removeEvent(item.id)}
               className="flex-shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
             >
-              <Trash2 size={11} className="text-slate-300 hover:text-rose-400" />
+              <Trash2 size={11} className="text-slate-300 hover:text-rose-400 dark:text-slate-600 dark:hover:text-rose-400" />
             </button>
           </div>
         ))}

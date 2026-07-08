@@ -22,22 +22,22 @@ export default function SaveStatusIndicator({ status, lastSaved }: SaveStatusInd
     saved: {
       icon: <Check size={14} />,
       text: lastSaved ? `已保存 · ${formatTime(lastSaved)}` : '已保存',
-      className: 'text-green-600 bg-green-50'
+      className: 'text-green-600 bg-green-50 dark:text-green-400 dark:bg-green-500/10'
     },
     saving: {
       icon: <Loader2 size={14} className="animate-spin" />,
       text: '保存中...',
-      className: 'text-blue-600 bg-blue-50'
+      className: 'text-blue-600 bg-blue-50 dark:text-blue-300 dark:bg-blue-500/20'
     },
     unsaved: {
       icon: <AlertCircle size={14} />,
       text: '未保存',
-      className: 'text-amber-600 bg-amber-50'
+      className: 'text-amber-600 bg-amber-50 dark:text-amber-300 dark:bg-amber-500/20'
     },
     error: {
       icon: <AlertCircle size={14} />,
       text: '保存失败',
-      className: 'text-red-600 bg-red-50'
+      className: 'text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-500/10'
     }
   }
 

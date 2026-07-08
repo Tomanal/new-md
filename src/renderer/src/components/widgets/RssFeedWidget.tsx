@@ -150,15 +150,15 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
     return (
       <div className="flex h-full flex-col p-3">
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-sm font-medium text-slate-700">订阅源管理</span>
-          <button onClick={() => setShowSettings(false)} className="rounded p-1 text-slate-400 hover:bg-slate-100">
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-300">订阅源管理</span>
+          <button onClick={() => setShowSettings(false)} className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:text-slate-500 dark:hover:bg-slate-800">
             <X size={14} />
           </button>
         </div>
 
         <div className="flex-1 space-y-1.5 overflow-auto">
           {sources.map((src, i) => (
-            <div key={i} className="flex items-center gap-2 rounded-lg bg-slate-50 px-2 py-1.5">
+            <div key={i} className="flex items-center gap-2 rounded-lg bg-slate-50 px-2 py-1.5 dark:bg-slate-800/60">
               <input
                 type="checkbox"
                 checked={src.enabled}
@@ -166,22 +166,22 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
                 className="h-3.5 w-3.5 rounded accent-blue-500"
               />
               <div className="min-w-0 flex-1">
-                <div className="truncate text-xs font-medium text-slate-700">{src.name}</div>
-                <div className="truncate text-[10px] text-slate-400">{src.url}</div>
+                <div className="truncate text-xs font-medium text-slate-700 dark:text-slate-300">{src.name}</div>
+                <div className="truncate text-[10px] text-slate-400 dark:text-slate-400">{src.url}</div>
               </div>
-              <button onClick={() => handleRemoveSource(i)} className="flex-shrink-0 text-slate-300 hover:text-rose-500">
+              <button onClick={() => handleRemoveSource(i)} className="flex-shrink-0 text-slate-300 hover:text-rose-500 dark:text-slate-600 dark:hover:text-rose-400">
                 <Trash2 size={12} />
               </button>
             </div>
           ))}
         </div>
 
-        <div className="mt-2 space-y-1 border-t border-slate-100 pt-2">
+        <div className="mt-2 space-y-1 border-t border-slate-100 pt-2 dark:border-slate-800">
           <input
             value={newSourceName}
             onChange={e => setNewSourceName(e.target.value)}
             placeholder="名称（选填）"
-            className="w-full rounded border border-slate-200 px-2 py-1 text-xs outline-none focus:border-blue-300"
+            className="w-full rounded border border-slate-200 px-2 py-1 text-xs outline-none focus:border-blue-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-400"
           />
           <div className="flex gap-1">
             <input
@@ -189,12 +189,12 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
               onChange={e => setNewSourceUrl(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleAddSource()}
               placeholder="RSS 订阅地址"
-              className="min-w-0 flex-1 rounded border border-slate-200 px-2 py-1 text-xs outline-none focus:border-blue-300"
+              className="min-w-0 flex-1 rounded border border-slate-200 px-2 py-1 text-xs outline-none focus:border-blue-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-400"
             />
             <button
               onClick={handleAddSource}
               disabled={!newSourceUrl.trim()}
-              className="rounded bg-blue-500 px-2 py-1 text-xs text-white hover:bg-blue-600 disabled:opacity-40"
+              className="rounded bg-blue-500 px-2 py-1 text-xs text-white hover:bg-blue-600 disabled:opacity-40 dark:bg-blue-500 dark:text-slate-950 dark:hover:bg-blue-400"
             >
               <Plus size={12} />
             </button>
@@ -202,18 +202,18 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
         </div>
 
         {/* 智能体控制 */}
-        <div className="mt-2 space-y-1.5 border-t border-slate-100 pt-2">
+        <div className="mt-2 space-y-1.5 border-t border-slate-100 pt-2 dark:border-slate-800">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <Bot size={13} className="text-violet-500" />
-              <span className="text-xs font-medium text-slate-600">自动归档智能体</span>
+              <Bot size={13} className="text-violet-500 dark:text-violet-400" />
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">自动归档智能体</span>
             </div>
             <button
               onClick={() => void handleToggleAgent()}
               className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] transition-colors ${
                 agentStatus?.enabled
-                  ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'
-                  : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+                  ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-400 dark:hover:bg-emerald-500/25'
+                  : 'bg-slate-100 text-slate-400 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-500 dark:hover:bg-slate-700'
               }`}
             >
               <Power size={10} />
@@ -221,7 +221,7 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
             </button>
           </div>
           {agentStatus && (
-            <div className="space-y-1 text-[10px] text-slate-400">
+            <div className="space-y-1 text-[10px] text-slate-400 dark:text-slate-400">
               <div>已归档 {agentStatus.archivedCount} 篇 · 每小时自动执行</div>
               {agentStatus.lastRun && <div>上次运行: {formatTime(agentStatus.lastRun)}</div>}
             </div>
@@ -229,7 +229,7 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
           <button
             onClick={() => void handleRunAgentNow()}
             disabled={agentRunning}
-            className="w-full rounded bg-violet-50 px-2 py-1 text-[11px] text-violet-600 hover:bg-violet-100 disabled:opacity-40"
+            className="w-full rounded bg-violet-50 px-2 py-1 text-[11px] text-violet-600 hover:bg-violet-100 disabled:opacity-40 dark:bg-violet-500/15 dark:text-violet-400 dark:hover:bg-violet-500/25"
           >
             {agentRunning ? '归档中...' : '立即执行一次'}
           </button>
@@ -240,16 +240,16 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
 
   // Main feed view
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-slate-200/60 bg-white shadow-sm">
+    <div className="flex h-full flex-col rounded-2xl border border-slate-200/60 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/30">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-100 px-3 py-1.5">
-        <div className="flex items-center gap-1.5 text-xs text-slate-400">
+      <div className="flex items-center justify-between border-b border-slate-100 px-3 py-1.5 dark:border-slate-800">
+        <div className="flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-400">
           {!locked && (
-            <span className="widget-drag-handle cursor-grab text-slate-300 hover:text-slate-500 active:cursor-grabbing">
+            <span className="widget-drag-handle cursor-grab text-slate-300 hover:text-slate-500 active:cursor-grabbing dark:text-slate-600 dark:hover:text-slate-400">
               <GripVertical size={14} />
             </span>
           )}
-          <Rss size={12} className="text-orange-400" />
+          <Rss size={12} className="text-orange-400 dark:text-orange-400" />
           {data.lastFetch && <span>更新于 {formatTime(data.lastFetch)}</span>}
           {!data.lastFetch && <span>未加载</span>}
         </div>
@@ -257,7 +257,7 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
           <button
             onClick={() => void fetchAll()}
             disabled={loading}
-            className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-40"
+            className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-40 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300"
             title="刷新"
           >
             <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
@@ -265,7 +265,7 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
           {!locked && (
             <button
               onClick={() => setShowSettings(true)}
-              className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300"
               title="设置"
             >
               <Settings size={13} />
@@ -277,42 +277,42 @@ export default function RssFeedWidget({ data, onDataChange, onRemove: _onRemove,
       {/* Feed list */}
       <div className="flex-1 overflow-auto">
         {items.length === 0 && !loading && (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400">
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
             <Rss size={24} />
             <span className="text-xs">暂无资讯</span>
             <button
               onClick={() => void fetchAll()}
-              className="rounded bg-blue-50 px-3 py-1 text-xs text-blue-600 hover:bg-blue-100"
+              className="rounded bg-blue-50 px-3 py-1 text-xs text-blue-600 hover:bg-blue-100 dark:bg-blue-500/15 dark:text-blue-400 dark:hover:bg-blue-500/25"
             >
               立即加载
             </button>
           </div>
         )}
         {loading && items.length === 0 && (
-          <div className="flex h-full items-center justify-center text-xs text-slate-400">
+          <div className="flex h-full items-center justify-center text-xs text-slate-400 dark:text-slate-500">
             <RefreshCw size={14} className="mr-1.5 animate-spin" /> 加载中...
           </div>
         )}
         {items.map((item, i) => (
           <div
             key={`${item.link}-${i}`}
-            className="group cursor-pointer border-b border-slate-50 px-3 py-2 transition-colors hover:bg-blue-50/40"
+            className="group cursor-pointer border-b border-slate-50 px-3 py-2 transition-colors hover:bg-blue-50/40 dark:border-slate-800/60 dark:hover:bg-blue-500/10"
             onClick={() => setSelectedArticle(item)}
           >
             <div className="flex items-start gap-1.5">
               <div className="min-w-0 flex-1">
-                <span className="text-sm leading-snug text-slate-700 group-hover:text-blue-600">
+                <span className="text-sm leading-snug text-slate-700 group-hover:text-blue-600 dark:text-slate-300 dark:group-hover:text-blue-400">
                   {item.title}
                 </span>
                 {item.description && (
-                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-slate-400">
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-slate-400 dark:text-slate-400">
                     {item.description}
                   </p>
                 )}
               </div>
             </div>
-            <div className="mt-1 flex items-center gap-2 text-[10px] text-slate-300">
-              {item.source && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-500">{item.source}</span>}
+            <div className="mt-1 flex items-center gap-2 text-[10px] text-slate-300 dark:text-slate-500">
+              {item.source && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-500 dark:bg-slate-800 dark:text-slate-400">{item.source}</span>}
               {item.category && <span>{item.category}</span>}
               {item.pubDate && <span>{formatTime(item.pubDate)}</span>}
             </div>

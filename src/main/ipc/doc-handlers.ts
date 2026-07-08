@@ -58,7 +58,10 @@ export function registerDocHandlers() {
   })
 
   ipcMain.handle('rssAgent:runNow', async () => {
-    return rssAgent.runOnce()
+    // rssAgent.runOnce() 返回 { total, selected, saved, errors }，
+    // 映射到渲染层契约 { archived, skipped, errors } 以正确显示反馈
+    const r = await rssAgent.runOnce()
+    return { archived: r.saved, skipped: Math.max(0, r.total - r.saved), errors: r.errors }
   })
 
   ipcMain.handle('rssAgent:setEnabled', (_event: IpcMainInvokeEvent, enabled: boolean) => {

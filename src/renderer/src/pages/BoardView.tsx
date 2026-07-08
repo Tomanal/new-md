@@ -2,9 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Responsive, useContainerWidth, verticalCompactor } from 'react-grid-layout'
 import type { Layout, LayoutItem } from 'react-grid-layout'
-import type { BoardConfig, WidgetConfig, WidgetType, TaskItem, CalendarEvent, ReminderItem, TodoItem, TodosData, CustomViewItem, CustomViewData, WeatherConfig, RssFeedData } from '../types/board'
+import type { BoardConfig, WidgetConfig, WidgetType, TaskItem, CalendarEvent, ReminderItem, TodoItem, TodosData, CustomViewItem, CustomViewData, WeatherConfig, RssFeedData, CountdownData } from '../types/board'
 import { useWidgetData } from '../hooks/useWidgetData'
 import { Plus, RefreshCw, ArrowLeft, LayoutGrid, Lock, Unlock } from 'lucide-react'
+import ErrorBoundary from '../components/ErrorBoundary'
 
 import TasksWidget from '../components/widgets/TasksWidget'
 import CalendarWidget from '../components/widgets/CalendarWidgetNew'
@@ -15,6 +16,7 @@ import TodosWidget from '../components/widgets/TodosWidget'
 import WeatherWidget from '../components/widgets/WeatherWidget'
 import CustomViewWidget from '../components/widgets/CustomViewWidget'
 import RssFeedWidget from '../components/widgets/RssFeedWidget'
+import CountdownWidget from '../components/widgets/CountdownWidget'
 
 import 'react-grid-layout/css/styles.css'
 
@@ -39,6 +41,7 @@ function WidgetRenderer({ widget, boardId, onRemove, locked }: { widget: WidgetC
     case 'weather':    return <WeatherDataBridge {...props} />
     case 'custom-view': return <CustomViewDataBridge {...props} />
     case 'rss-feed':    return <RssFeedDataBridge {...props} />
+    case 'countdown':   return <CountdownDataBridge {...props} />
     default:           return <div className="p-4 text-sm text-slate-400">未知组件: {widget.type}</div>
   }
 }
@@ -94,6 +97,11 @@ function RssFeedDataBridge({ boardId, dataFile, onRemove, locked }: BridgeProps)
   return <RssFeedWidget data={data} onDataChange={setData} onRemove={onRemove} locked={locked} />
 }
 
+function CountdownDataBridge({ boardId, dataFile, onRemove, locked }: BridgeProps) {
+  const [data, setData] = useWidgetData<CountdownData>(boardId, dataFile, { items: [] })
+  return <CountdownWidget data={data} onDataChange={setData} onRemove={onRemove} locked={locked} />
+}
+
 // ── Widget Type Picker ──
 
 const WIDGET_OPTIONS: Array<{ type: WidgetType; label: string; desc: string }> = [
@@ -106,26 +114,27 @@ const WIDGET_OPTIONS: Array<{ type: WidgetType; label: string; desc: string }> =
   { type: 'weather', label: '天气', desc: '城市天气预报' },
   { type: 'custom-view', label: '自定义视图', desc: '收藏链接和资讯' },
   { type: 'rss-feed', label: '资讯订阅', desc: '订阅 RSS 资讯源' },
+  { type: 'countdown', label: '事件倒数', desc: '重要日子倒计时' },
 ]
 
 function AddWidgetMenu({ onAdd, onClose }: { onAdd: (type: WidgetType) => void; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-40" onClick={onClose}>
       <div
-        className="absolute right-6 top-20 w-56 rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
+        className="absolute right-6 top-20 w-56 rounded-xl border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-xl dark:shadow-black/40 dark:ring-1 dark:ring-white/5"
         onClick={(e) => e.stopPropagation()}
       >
-        <p className="px-3 py-2 text-xs font-medium text-slate-400">添加组件</p>
+        <p className="px-3 py-2 text-xs font-medium text-slate-400 dark:text-slate-500">添加组件</p>
         {WIDGET_OPTIONS.map((opt) => (
           <button
             key={opt.type}
             onClick={() => { onAdd(opt.type); onClose() }}
-            className="flex w-full items-start gap-2 px-3 py-2 text-left transition-colors hover:bg-slate-50"
+            className="flex w-full items-start gap-2 px-3 py-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/50"
           >
-            <LayoutGrid size={14} className="mt-0.5 text-slate-400" />
+            <LayoutGrid size={14} className="mt-0.5 text-slate-400 dark:text-slate-500" />
             <div>
-              <div className="text-sm text-slate-700">{opt.label}</div>
-              <div className="text-[11px] text-slate-400">{opt.desc}</div>
+              <div className="text-sm text-slate-700 dark:text-slate-300">{opt.label}</div>
+              <div className="text-[11px] text-slate-400 dark:text-slate-500">{opt.desc}</div>
             </div>
           </button>
         ))}
@@ -146,6 +155,7 @@ const WIDGET_DEFAULTS_MAP: Record<WidgetType, { w: number; h: number; minW: numb
   'weather':      { w: 4, h: 4, minW: 3, minH: 3, title: '天气', dataFile: 'weather.json' },
   'custom-view':  { w: 6, h: 4, minW: 3, minH: 3, title: '自定义视图', dataFile: 'custom-view.json' },
   'rss-feed':     { w: 6, h: 5, minW: 4, minH: 3, title: '资讯订阅', dataFile: 'rss-feed.json' },
+  'countdown':    { w: 4, h: 4, minW: 3, minH: 3, title: '事件倒数', dataFile: 'countdown.json' },
 }
 
 export default function BoardView() {
@@ -262,14 +272,14 @@ export default function BoardView() {
   }, [config, saveConfig, isLocked])
 
   if (loading) {
-    return <div className="flex h-full items-center justify-center text-sm text-slate-500">加载中...</div>
+    return <div className="flex h-full items-center justify-center text-sm text-slate-500 dark:text-slate-400">加载中...</div>
   }
 
   if (error || !config) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3">
-        <div className="text-sm text-rose-600">{error || '看板不存在'}</div>
-        <button onClick={() => navigate('/')} className="rounded-lg bg-slate-100 px-4 py-2 text-sm text-slate-600 hover:bg-slate-200">
+        <div className="text-sm text-rose-600 dark:text-rose-400">{error || '看板不存在'}</div>
+        <button onClick={() => navigate('/')} className="rounded-lg bg-slate-100 px-4 py-2 text-sm text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-600/60">
           返回总览
         </button>
       </div>
@@ -281,15 +291,15 @@ export default function BoardView() {
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <button onClick={() => navigate('/')} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <button onClick={() => navigate('/')} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800/60 dark:hover:text-slate-300">
             <ArrowLeft size={16} />
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg font-semibold text-slate-800">{config.name}</h1>
-              {isLocked && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">已固定</span>}
+              <h1 className="text-lg font-semibold text-slate-800 dark:text-slate-100">{config.name}</h1>
+              {isLocked && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">已固定</span>}
             </div>
-            {config.description && <p className="text-xs text-slate-500">{config.description}</p>}
+            {config.description && <p className="text-xs text-slate-500 dark:text-slate-400">{config.description}</p>}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -297,8 +307,8 @@ export default function BoardView() {
             onClick={toggleLock}
             className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
               isLocked
-                ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100'
-                : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/20 dark:text-amber-300 dark:hover:bg-amber-500/30'
+                : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800/60'
             }`}
             title={isLocked ? '解锁编辑' : '固定看板'}
           >
@@ -306,14 +316,14 @@ export default function BoardView() {
           </button>
           <button
             onClick={() => void loadBoard()}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800/60"
           >
             <RefreshCw size={13} /> 刷新
           </button>
           {!isLocked && (
             <button
               onClick={() => setShowAddMenu(true)}
-              className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-600"
+              className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-600 dark:text-slate-950"
             >
               <Plus size={13} /> 添加组件
             </button>
@@ -323,8 +333,8 @@ export default function BoardView() {
 
       {/* Grid */}
       {config.widgets.length === 0 ? (
-        <div className="flex h-64 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-200">
-          <LayoutGrid size={32} className="text-slate-300" />
+        <div className="flex h-64 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800">
+          <LayoutGrid size={32} className="text-slate-300 dark:text-slate-600" />
           <p className="text-sm text-slate-400">看板为空，点击"添加组件"开始</p>
         </div>
       ) : (
@@ -345,12 +355,14 @@ export default function BoardView() {
             >
               {config.widgets.map((widget) => (
                 <div key={widget.id} className="h-full overflow-hidden">
-                  <WidgetRenderer
-                    widget={widget}
-                    boardId={boardId!}
-                    onRemove={() => handleRemoveWidget(widget.id)}
-                    locked={isLocked}
-                  />
+                  <ErrorBoundary label={widget.title || widget.type}>
+                    <WidgetRenderer
+                      widget={widget}
+                      boardId={boardId!}
+                      onRemove={() => handleRemoveWidget(widget.id)}
+                      locked={isLocked}
+                    />
+                  </ErrorBoundary>
                 </div>
               ))}
             </Responsive>
